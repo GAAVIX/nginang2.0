@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nginang 2.0 — Gummy Antibakteri Rendah Gula</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Nginang 2.0: gummy rendah gula berbasis nanoemulsi sirih, gambir, dan serai untuk menghambat Staphylococcus aureus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<style>
+/* Layout: hero asimetris (teks kiri, gummy 3D kanan), lalu pita-pita section.
+   Warna halaman mengikuti rasa gummy yang dipilih (data-f di <body>). */
+:root{
+  --bg:#F6F4FF; --surface:#FFFFFF; --surface-2:#ECE8FB; --ink:#1A1442; --ink-2:#4A446F; --line:#DAD5F0;
+  --f0:#8CC63F; --f1:#F5CB2E; --f2:#FF7FA2; --f3:#B5531F; --f4:#FF8A1F;
+  --bact:#6A4BD6; --tp:50%; --tm:var(--ink);
+  --shadow:0 1px 2px rgba(26,20,66,.06),0 14px 34px -14px rgba(26,20,66,.2);
+  --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-mono:'DM Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F0B26; --surface:#1A1540; --surface-2:#241E55; --ink:#F3F0FF; --ink-2:#B9B3E0; --line:#322B6B;
+    --bact:#A58BFF; --tp:82%; --tm:#FFFFFF;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F0B26; --surface:#1A1540; --surface-2:#241E55; --ink:#F3F0FF; --ink-2:#B9B3E0; --line:#322B6B;
+  --bact:#A58BFF; --tp:82%; --tm:#FFFFFF;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+[data-f="0"]{--f:var(--f0);--f-on:#1A1442}
+[data-f="1"]{--f:var(--f1);--f-on:#1A1442}
+[data-f="2"]{--f:var(--f2);--f-on:#1A1442}
+[data-f="3"]{--f:var(--f3);--f-on:#FFFFFF}
+[data-f="4"]{--f:var(--f4);--f-on:#1A1442}
+[data-f]{
+  --f-text:color-mix(in srgb,var(--f) var(--tp),var(--tm));
+  --f-soft:color-mix(in srgb,var(--f) 17%,var(--surface));
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+svg{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--f-text);outline-offset:3px;border-radius:6px}
+
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,9vw,112px)}
+.band.alt{background:var(--surface-2)}
+.eyebrow{font:500 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--f-text)}
+.sec-head{display:grid;gap:14px;max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
+h2{font:800 clamp(30px,4.6vw,52px)/1.04 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--ink-2);font-size:clamp(16px,1.6vw,18px);max-width:60ch}
+.tag{display:inline-block;font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+body:not(.is-draft) .sample-tag{display:none}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;font:700 15px var(--font-body);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--f);color:var(--f-on);box-shadow:0 10px 24px -10px color-mix(in srgb,var(--f) 80%,#000)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--f)}
+.btn svg{width:18px;height:18px}
+
+/* banner draf */
+.draft{background:var(--ink);color:var(--bg);font-size:13px}
+.draft .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:9px}
+.draft p{line-height:1.4}
+.draft button{flex:none;background:transparent;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);color:var(--bg);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:12px}
+
+/* navigasi */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px var(--font-display);letter-spacing:-.02em}
+.brand svg{width:30px;height:34px;color:var(--f)}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;border-radius:999px;color:var(--ink-2);text-decoration:none;font:600 14px var(--font-body);transition:background-color .2s,color .2s}
+.links a:hover{background:var(--surface-2);color:var(--ink)}
+.links a[aria-current="true"]{background:var(--f);color:var(--f-on)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;place-items:center}
+.menu-btn svg{width:22px;height:22px}
+.mobile-menu{border-top:1px solid var(--line);background:var(--bg)}
+.mobile-menu .wrap{display:grid;padding-block:10px}
+.mobile-menu a{padding:12px 4px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--f)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,88px)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(55% 60% at 82% 38%,color-mix(in srgb,var(--f) 30%,transparent),transparent 70%),
+  radial-gradient(40% 40% at 8% 90%,color-mix(in srgb,var(--f) 14%,transparent),transparent 70%);pointer-events:none;transition:opacity .4s}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero-copy{display:grid;gap:26px;justify-items:start}
+h1{font:800 clamp(40px,6.6vw,80px)/.98 var(--font-display);letter-spacing:-.035em;text-wrap:balance}
+h1 .hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--f) 70%,transparent) 62% 94%,transparent 94%);padding:0 .06em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:600 13.5px var(--font-body)}
+.chip i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--f);color:var(--f-on)}
+.chip i svg{width:14px;height:14px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.picker{display:grid;gap:12px}
+.picker-label{font:500 13px var(--font-mono);color:var(--ink-2);letter-spacing:.04em}
+.picker-label strong{color:var(--ink);font-weight:500}
+.swatches{display:flex;flex-wrap:wrap;gap:12px}
+.swatch{width:48px;height:48px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.8) 0 11%,transparent 12%),radial-gradient(circle at 50% 62%,var(--f),color-mix(in srgb,var(--f) 68%,#000));
+  box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 8px 16px -8px color-mix(in srgb,var(--f) 75%,#000);transition:transform .2s}
+.swatch:hover{transform:translateY(-3px) scale(1.07)}
+.swatch[aria-checked="true"]{outline:3px solid var(--ink);outline-offset:3px}
+
+/* panggung 3D */
+.stage{position:relative;width:100%;aspect-ratio:1/1.08;max-height:min(700px,82vh);touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.stage-ring{position:absolute;inset:8% 6%;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--f) 55%,transparent);animation:spin 60s linear infinite;pointer-events:none}
+.stage-ring.r2{inset:20% 18%;animation-duration:42s;animation-direction:reverse;border-style:solid;opacity:.5}
+.stage-shadow{position:absolute;left:25%;right:25%;bottom:5%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,10,60,.35),transparent);filter:blur(4px);pointer-events:none}
+.fallback{position:absolute;inset:6% 18%;width:64%;height:88%;color:var(--f)}
+.float-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font:700 13px var(--font-body);pointer-events:none;animation:bob 5s ease-in-out infinite}
+.float-chip i{width:10px;height:10px;border-radius:50%;background:var(--f)}
+.float-chip.c1{left:2%;top:12%}
+.float-chip.c2{right:2%;bottom:20%;animation-delay:-2.2s}
+.hint{font:500 12px var(--font-mono);color:var(--ink-2);letter-spacing:.04em;text-align:center;margin-top:6px}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);padding-block:16px}
+.marquee-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.marquee-group{display:flex;align-items:center;gap:28px;padding-right:28px}
+.marquee-group span{font:800 clamp(20px,2.6vw,30px) var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+.marquee-group i{width:14px;height:14px;border-radius:50%;background:var(--f);flex:none}
+
+/* penjelajah manfaat */
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hotspots{position:absolute;inset:0;pointer-events:none}
+.hs{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:2.5px solid #fff;background:var(--f);color:var(--f-on);display:grid;place-items:center;font:500 14px var(--font-mono);cursor:pointer;box-shadow:0 6px 16px rgba(20,10,60,.35);
+  transform:translate3d(var(--x,-100px),var(--y,-100px),0) scale(var(--s,1));opacity:var(--o,0);transition:opacity .2s;will-change:transform}
+.hs::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--f);animation:ping 2.2s ease-out infinite}
+.hs[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.ex-panel{display:grid;gap:18px;min-width:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 14px var(--font-body);color:var(--ink);cursor:pointer;transition:background-color .2s,transform .2s}
+.tab:hover{transform:translateY(-2px)}
+.tab .dot{width:10px;height:10px;border-radius:50%;background:var(--f);box-shadow:0 0 0 2px color-mix(in srgb,var(--f) 30%,transparent)}
+.tab[aria-selected="true"]{background:var(--f);color:var(--f-on);border-color:transparent}
+.tab[aria-selected="true"] .dot{background:var(--f-on);box-shadow:none}
+.ex-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3vw,38px);box-shadow:var(--shadow);display:grid;gap:18px}
+.ex-card::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--f-soft)}
+.ex-card>*{position:relative}
+.ex-card.swap{animation:swap .45s cubic-bezier(.2,.8,.2,1)}
+.ex-top{display:flex;align-items:center;gap:14px}
+.ex-ico{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--f);color:var(--f-on);flex:none}
+.ex-ico svg{width:28px;height:28px}
+.ex-card h3{font:800 clamp(24px,3vw,32px)/1.1 var(--font-display);letter-spacing:-.02em}
+.ex-short{color:var(--f-text);font-weight:700;font-size:15px}
+.ex-body{color:var(--ink-2);max-width:56ch}
+.points{display:grid;gap:10px}
+.points li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:15px}
+.points li::before{content:"";width:24px;height:24px;border-radius:50%;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1442' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.metric{display:inline-flex;align-items:baseline;gap:10px;padding:10px 18px;border-radius:16px;background:var(--f-soft);justify-self:start}
+.metric b{font:800 30px var(--font-display);letter-spacing:-.02em;color:var(--f-text)}
+.metric span{font-size:13px;color:var(--ink-2)}
+.ex-nav{display:flex;gap:10px}
+.ex-nav .btn{min-height:44px;padding:0 18px}
+
+/* gula */
+.sugar-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3vw,36px);box-shadow:var(--shadow);min-width:0}
+.slider-box{display:grid;gap:14px}
+.slider-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.slider-top label{font-weight:700}
+.slider-top output{font:800 40px var(--font-display);letter-spacing:-.03em;color:var(--f-text)}
+input[type=range]{width:100%;height:36px;accent-color:var(--f);cursor:pointer}
+.slider-scale{display:flex;justify-content:space-between;font:500 12px var(--font-mono);color:var(--ink-2)}
+.sg-result{margin-top:20px;padding:16px 18px;border-radius:18px;background:var(--f-soft);font-weight:600}
+.sg-note{margin-top:14px;font-size:13px;color:var(--ink-2)}
+.sg-block{display:grid;gap:10px}
+.sg-block+.sg-block{margin-top:26px}
+.sg-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sg-head h3{font:700 17px var(--font-body)}
+.sg-head strong{font:800 28px var(--font-display);letter-spacing:-.02em}
+.sg-track{position:relative;height:22px;border-radius:999px;background:var(--surface-2)}
+.sg-fill{height:100%;border-radius:999px;width:var(--w,0%);transition:width .4s cubic-bezier(.2,.8,.2,1);background:var(--f)}
+.sg-fill.conv{background:color-mix(in srgb,var(--ink) 38%,var(--surface))}
+.sg-ref{display:flex;justify-content:space-between;font:500 12px var(--font-mono);color:var(--ink-2)}
+.cubes{display:flex;flex-wrap:wrap;gap:6px;min-height:24px}
+.cube{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--cc);background:linear-gradient(90deg,var(--cc) calc(var(--fill,1)*100%),transparent 0)}
+.cubes.conv{--cc:color-mix(in srgb,var(--ink) 45%,var(--surface))}
+.cubes.low{--cc:var(--f)}
+.cube-key{font:500 12px var(--font-mono);color:var(--ink-2)}
+
+/* cara kerja */
+.mech{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.sim{position:relative;border-radius:30px;background:var(--surface);border:1px solid var(--line);overflow:hidden;aspect-ratio:4/3.2;box-shadow:var(--shadow)}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sim-hud{position:absolute;left:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.sim-hud .pill{background:color-mix(in srgb,var(--surface) 86%,transparent);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:500 12px var(--font-mono);backdrop-filter:blur(6px)}
+.sim-hud b{font-weight:500;color:var(--f-text)}
+.sim-cap{position:absolute;left:14px;right:14px;bottom:12px;font:500 11.5px var(--font-mono);color:var(--ink-2)}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;text-align:left;padding:16px;border-radius:22px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .2s,border-color .2s,background-color .2s}
+.step:hover{transform:translateX(4px)}
+.step-n{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--surface-2);font:500 16px var(--font-mono)}
+.step h3{font:700 17px/1.3 var(--font-body)}
+.step p{color:var(--ink-2);font-size:14.5px;margin-top:4px}
+.step[aria-current="true"]{border-color:var(--f);background:var(--f-soft)}
+.step[aria-current="true"] .step-n{background:var(--f);color:var(--f-on)}
+.mech-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* hasil */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:8px;align-content:start}
+.stat-num{font:800 clamp(38px,4.6vw,54px)/1 var(--font-display);letter-spacing:-.04em;color:var(--f-text);font-variant-numeric:tabular-nums}
+.stat-label{color:var(--ink-2);font-size:14.5px}
+.res-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chart-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.chart-title h3{font:800 clamp(20px,2.4vw,26px) var(--font-display);letter-spacing:-.02em}
+.chart{display:grid;grid-template-columns:minmax(88px,160px) minmax(0,1fr);column-gap:14px;--rh:40px;--rg:12px}
+.chart-labels{display:grid;gap:var(--rg);grid-auto-rows:var(--rh)}
+.chart-labels span{display:flex;align-items:center;font-size:13.5px;line-height:1.2;font-weight:600}
+.chart-plot{position:relative;min-width:0}
+.rows{position:relative;display:grid;gap:var(--rg);grid-auto-rows:var(--rh)}
+.gridline{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.bar{position:relative;height:100%;display:flex;align-items:center}
+.bar-fill{height:70%;border-radius:0 12px 12px 0;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1);background:color-mix(in srgb,var(--ink) 30%,var(--surface));min-width:3px}
+.bar.hl .bar-fill{background:var(--f)}
+.bar-val{position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--w,0%) + 10px);font:500 13px var(--font-mono);white-space:nowrap;transition:left .7s cubic-bezier(.2,.8,.2,1)}
+.ticks{position:relative;height:24px;margin-top:8px;font:500 11.5px var(--font-mono);color:var(--ink-2)}
+.ticks span{position:absolute;top:0;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.chart-note{margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+
+/* rasa */
+.flavor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.flavor-card{display:grid;gap:12px;justify-items:start;text-align:left;padding:22px;border-radius:28px;background:var(--surface);border:1.5px solid var(--line);cursor:pointer;transition:transform .25s,border-color .2s,box-shadow .25s}
+.flavor-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow)}
+.flavor-card[aria-pressed="true"]{border-color:var(--f);background:var(--f-soft)}
+.flavor-art{width:100%;display:grid;place-items:center;aspect-ratio:1/.8;border-radius:20px;background:var(--f-soft)}
+.flavor-art svg{width:34%;height:auto;aspect-ratio:130/150;color:var(--f);filter:drop-shadow(0 10px 8px rgba(20,10,60,.2));transition:transform .3s}
+.flavor-card:hover .flavor-art svg{transform:scale(1.12) rotate(6deg)}
+.flavor-card h3{font:800 20px var(--font-display);letter-spacing:-.01em}
+.flavor-card p{font-size:14px;color:var(--ink-2)}
+.flavor-state{font:500 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--f-text)}
+
+/* kuis */
+.quiz-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.quiz-card{display:grid;gap:22px;min-height:340px;align-content:start}
+.q-dots{display:flex;gap:8px}
+.q-dots i{width:34px;height:8px;border-radius:99px;background:var(--surface-2)}
+.q-dots i.done{background:var(--f)}
+.q-dots i.now{background:color-mix(in srgb,var(--f) 45%,var(--surface-2))}
+.q-text{font:700 clamp(21px,2.6vw,28px)/1.25 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.q-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q-btn{min-height:60px;border-radius:20px;border:1.5px solid var(--line);background:var(--surface);font:800 18px var(--font-display);cursor:pointer;transition:transform .2s,background-color .2s,border-color .2s}
+.q-btn:hover:not(:disabled){transform:translateY(-3px);border-color:var(--f)}
+.q-btn:disabled{cursor:default}
+.q-btn.right{background:var(--f);color:var(--f-on);border-color:transparent}
+.q-btn.wrong{opacity:.45}
+.q-feedback{padding:16px 18px;border-radius:18px;background:var(--f-soft);font-size:15px;min-height:70px}
+.q-feedback strong{display:block;font-family:var(--font-display);font-size:18px;margin-bottom:2px}
+.q-score{font:800 clamp(56px,9vw,96px)/1 var(--font-display);letter-spacing:-.04em;color:var(--f-text)}
+
+/* linimasa */
+.tl-track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.tl-line{position:absolute;left:8%;right:8%;top:24px;height:4px;border-radius:4px;background:var(--line)}
+.tl-line i{display:block;height:100%;width:0;border-radius:4px;background:var(--f);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.tl-step{position:relative;display:grid;justify-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0;text-align:center}
+.tl-dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:3px solid var(--line);font:500 15px var(--font-mono);transition:background-color .3s,border-color .3s,transform .3s}
+.tl-step:hover .tl-dot{transform:scale(1.08)}
+.tl-step[aria-selected="true"] .tl-dot,.tl-step.past .tl-dot{background:var(--f);border-color:var(--f);color:var(--f-on)}
+.tl-step span.t{font:700 14px/1.25 var(--font-body)}
+.tl-card{display:grid;gap:10px}
+.tl-card h3{font:800 clamp(22px,2.8vw,30px) var(--font-display);letter-spacing:-.02em}
+.tl-card .per{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--f-text)}
+.tl-card p{color:var(--ink-2);max-width:62ch}
+
+/* tim */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.person{display:grid;gap:14px;padding:24px;border-radius:26px;background:var(--surface);border:1px solid var(--line)}
+.avatar{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--f);color:var(--f-on);font:800 24px var(--font-display)}
+.person h3{font:700 18px var(--font-body)}
+.person p{color:var(--ink-2);font-size:14.5px}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}
+.faq details[open]{border-color:var(--f)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;font:700 17px/1.35 var(--font-body);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.plus{flex:none;width:30px;height:30px;border-radius:50%;background:var(--f-soft);position:relative;transition:transform .3s,background-color .3s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--ink);border-radius:2px}
+.plus::after{transform:rotate(90deg);transition:transform .3s}
+details[open] .plus{background:var(--f);transform:rotate(180deg)}
+details[open] .plus::after{transform:rotate(0)}
+details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
+.faq .ans{padding:0 24px 22px;color:var(--ink-2);max-width:66ch}
+
+/* footer */
+.foot{background:var(--surface-2);padding-block:56px calc(40px + env(safe-area-inset-bottom,0px))}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:36px}
+.foot h3{font:500 12px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
+.foot p,.foot li{font-size:14.5px;color:var(--ink-2)}
+.foot ol{display:grid;gap:8px;list-style:decimal;padding-left:20px}
+.foot .brand{margin-bottom:12px}
+.copy-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.copy-row code{font:500 14px var(--font-mono);background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:10px;color:var(--ink);overflow-wrap:anywhere}
+.copy-row button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.disclaimer{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:70;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font:600 14px var(--font-body);transition:transform .35s,opacity .35s;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ping{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .hero-grid,.explorer,.sugar-grid,.mech,.quiz-wrap{grid-template-columns:minmax(0,1fr)}
+  .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .foot-grid>:first-child{grid-column:1/-1}
+  .stage{max-width:520px;margin-inline:auto}
+}
+@media (max-width:760px){
+  .links{display:none}
+  .menu-btn{display:grid}
+  .tl-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .tl-dot{width:44px;height:44px}
+  .tl-line{top:20px}
+  .tl-step span.t{font-size:12px}
+  .chart{grid-template-columns:minmax(78px,96px) minmax(0,1fr);column-gap:10px;--rh:44px}
+  .chart-labels span{font-size:12px}
+  .q-actions{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bear" viewBox="0 0 130 150"><g fill="currentColor"><circle cx="38" cy="22" r="14"/><circle cx="92" cy="22" r="14"/><ellipse cx="65" cy="45" rx="35" ry="30"/><ellipse cx="65" cy="100" rx="34" ry="40"/><ellipse cx="25" cy="88" rx="11" ry="22" transform="rotate(25 25 88)"/><ellipse cx="105" cy="88" rx="11" ry="22" transform="rotate(-25 105 88)"/><ellipse cx="46" cy="136" rx="17" ry="12"/><ellipse cx="84" cy="136" rx="17" ry="12"/></g><g fill="#1A1442"><circle cx="52" cy="40" r="3.6"/><circle cx="78" cy="40" r="3.6"/><ellipse cx="65" cy="52" rx="6" ry="4.2"/></g><ellipse cx="50" cy="30" rx="8" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 50 30)"/></symbol></svg>
+<!-- Banner mode draf: hapus bagian ini atau set DRAFT = false di script jika konten sudah final -->
+<div class="draft" id="draft" role="note" hidden>
+  <div class="wrap">
+    <p><strong>Mode draf.</strong> Teks dalam kurung siku dan semua angka masih contoh. Ganti dengan hasil penelitianmu di objek <code>CONTENT</code> pada bagian script.</p>
+    <button type="button" id="draftClose">Tutup</button>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#beranda" aria-label="Nginang 2.0, ke beranda">
+      <svg viewBox="0 0 130 150" aria-hidden="true"><use href="#bear"/></svg>
+      <span>Nginang 2.0</span><!-- ISI: nama produk -->
+    </a>
+    <nav class="links" aria-label="Navigasi utama" id="links">
+      <a href="#manfaat">Manfaat</a>
+      <a href="#gula">Gula</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#hasil">Hasil</a>
+      <a href="#rasa">Bahan</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Buka menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="menu" hidden>
+    <div class="wrap">
+      <a href="#manfaat">Manfaat</a><a href="#gula">Gula</a><a href="#cara-kerja">Cara kerja</a>
+      <a href="#hasil">Hasil</a><a href="#rasa">Bahan</a><a href="#kuis">Kuis</a><a href="#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Riset Petra 4 x UBAYA · 2026</span>
+      <h1>Tradisi nginang, kini jadi gummy yang melawan <span class="hl">bakteri</span> mulut.</h1>
+      <p class="lead">Gummy rendah gula dari nanoemulsi sirih, gambir, dan serai. Putar gummy 3D, pilih bahan, lalu jelajahi manfaat, data penelitian, dan cara kerjanya.</p>
+      <div class="chips">
+        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg></i>Rendah gula</span>
+        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg></i>Antibakteri</span>
+        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v6L4 19a2 2 0 002 3h12a2 2 0 002-3l-5-10V3M8 3h8"/></svg></i>Nanoemulsi</span>
+      </div>
+      <div class="picker">
+        <div class="picker-label">Jelajahi Bahan: <strong id="flavorName">Daun sirih</strong></div>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Pilih bahan"></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#manfaat">Jelajahi manfaat
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#hasil">Lihat hasil penelitian</a>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="heroStage">
+        <div class="stage-ring"></div><div class="stage-ring r2"></div>
+        <div class="stage-shadow"></div>
+        <canvas id="heroCanvas" aria-label="Gummy bear 3D. Seret untuk memutar, klik untuk memencet." role="img"></canvas>
+        <svg class="fallback" id="heroFallback" viewBox="0 0 130 150" aria-hidden="true" hidden><use href="#bear"/></svg>
+        <span class="float-chip c1"><i></i>pH 6,50</span>
+        <span class="float-chip c2"><i></i>Zona hambat 8,23 mm</span>
+      </div>
+      <p class="hint">Seret untuk memutar &middot; klik untuk memencet</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- MANFAAT -->
+<section class="band" id="manfaat">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Jelajahi manfaat</span>
+      <h2>Putar si gummy, temukan manfaatnya</h2>
+      <p class="lead">Klik angka pada gummy atau pilih tab di sebelahnya. Satu manfaat tersembunyi ada di bagian belakang.</p>
+    </header>
+    <div class="explorer">
+      <div>
+        <div class="stage" id="exStage">
+          <div class="stage-ring"></div>
+          <div class="stage-shadow"></div>
+          <canvas id="exCanvas" aria-label="Gummy bear 3D interaktif dengan titik manfaat" role="img"></canvas>
+          <svg class="fallback" id="exFallback" viewBox="0 0 130 150" aria-hidden="true" hidden><use href="#bear"/></svg>
+          <div class="hotspots" id="exHotspots"></div>
+        </div>
+        <p class="hint">Seret untuk memutar &middot; klik angka untuk detail</p>
+      </div>
+      <div class="ex-panel">
+        <div class="tabs" id="exTabs" role="tablist" aria-label="Daftar manfaat"></div>
+        <article class="ex-card" id="exCard" role="tabpanel" aria-live="polite"></article>
+        <div class="ex-nav">
+          <button class="btn btn-ghost" type="button" id="exPrev">Sebelumnya</button>
+          <button class="btn btn-primary" type="button" id="exNext">Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GULA -->
+<section class="band alt" id="gula">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Kalkulator kalori pemanis</span>
+      <h2>Berapa kalori pemanis yang bisa dihemat?</h2>
+      <p class="lead">Geser jumlah pemanis per hari, lalu bandingkan kalori gula pasir dengan campuran xylitol + sorbitol seperti pada formula Nginang 2.0.</p>
+    </header>
+    <div class="sugar-grid">
+      <div class="panel">
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="pieces">Pemanis per hari (gram)</label>
+            <output for="pieces" id="piecesOut">10</output>
+          </div>
+          <input type="range" id="pieces" min="1" max="30" value="10" step="1">
+          <div class="slider-scale"><span>1</span><span>15</span><span>30</span></div>
+        </div>
+        <p class="sg-result" id="sgResult" aria-live="polite"></p>
+        <p class="sg-note" id="sgNote"></p>
+      </div>
+      <div class="panel">
+        <div class="sg-block">
+          <div class="sg-head"><h3>Gula pasir (sukrosa)</h3><strong id="sgConv">0 g</strong></div>
+          <div class="sg-track"><div class="sg-fill conv" id="barConv"></div></div>
+          <div class="cubes conv" id="cubesConv"></div>
+        </div>
+        <div class="sg-block">
+          <div class="sg-head"><h3 id="sgLowName">Xylitol + sorbitol (20 : 15)</h3><strong id="sgLow">0 g</strong></div>
+          <div class="sg-track"><div class="sg-fill" id="barLow"></div></div>
+          <div class="cubes low" id="cubesLow"></div>
+        </div>
+        <div class="sg-ref" style="margin-top:14px"><span>0 g</span><span id="sgRefText"></span></div>
+        <p class="cube-key" id="cubeKey" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="band" id="cara-kerja">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Cara kerja</span>
+      <h2>Dari gigitan pertama sampai bakteri terhambat</h2>
+      <p class="lead">Pilih langkah di kanan atau tekan Putar otomatis untuk melihat ilustrasi prosesnya.</p>
+    </header>
+    <div class="mech">
+      <div class="sim" id="simBox">
+        <canvas id="simCanvas" aria-label="Ilustrasi konsep: bakteri di sekitar gummy" role="img"></canvas>
+        <div class="sim-hud"><span class="pill">Bakteri aktif <b id="simCount">0</b></span></div>
+        <p class="sim-cap">Ilustrasi konsep, bukan hasil pengamatan mikroskop.</p>
+      </div>
+      <div>
+        <div class="steps" id="mechSteps"></div>
+        <div class="mech-actions">
+          <button class="btn btn-primary" type="button" id="mechPlay">Putar otomatis</button>
+          <button class="btn btn-ghost" type="button" id="mechReset">Ulangi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HASIL -->
+<section class="band alt" id="hasil">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Hasil penelitian</span>
+      <h2>Angka di balik gummy ini</h2>
+      <p class="lead">Ringkasan temuan utama, lalu grafik per jenis pengujian. Ganti tab untuk melihat data lainnya.</p>
+    </header>
+    <div class="stats" id="stats"></div>
+    <div class="panel" id="resPanel">
+      <div class="res-tabs" id="resTabs" role="tablist" aria-label="Jenis pengujian"></div>
+      <div class="chart-title"><h3 id="chartTitle"></h3><span class="tag sample-tag">Data contoh</span></div>
+      <div class="chart" id="chart"></div>
+      <p class="chart-note" id="chartNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- RASA -->
+<section class="band" id="rasa">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Tema bahan</span>
+      <h2>Satu formulasi, lima bahan</h2>
+      <p class="lead">Pilih bahan favorit dan seluruh halaman ikut berganti warna, termasuk gummy 3D di bagian atas.</p>
+    </header>
+    <div class="flavor-grid" id="flavorGrid"></div>
+  </div>
+</section>
+
+<!-- KUIS -->
+<section class="band alt" id="kuis">
+  <div class="wrap quiz-wrap">
+    <header class="sec-head" style="margin-bottom:0">
+      <span class="eyebrow">Mitos atau fakta</span>
+      <h2>Uji pemahamanmu</h2>
+      <p class="lead">Lima pernyataan singkat tentang nginang, bakteri mulut, dan gummy ini.</p>
+    </header>
+    <div class="panel quiz-card" id="quiz"></div>
+  </div>
+</section>
+
+<!-- LINIMASA -->
+<section class="band" id="proses">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Tahapan penelitian</span>
+      <h2>Bagaimana gummy ini dikembangkan</h2>
+    </header>
+    <div class="tl-track" id="tlTrack" role="tablist" aria-label="Tahapan penelitian">
+      <div class="tl-line"><i id="tlFill"></i></div>
+    </div>
+    <div class="panel tl-card" id="tlCard" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- TIM -->
+<section class="band alt" id="tim">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Tim peneliti</span>
+      <h2>Orang-orang di balik penelitian</h2>
+    </header>
+    <div class="team" id="team"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Pertanyaan umum</span>
+      <h2>Yang sering ditanyakan</h2>
+    </header>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#beranda"><svg viewBox="0 0 130 150" aria-hidden="true"><use href="#bear"/></svg><span>Nginang 2.0</span></a>
+        <p id="footAbout"></p>
+      </div>
+      <div>
+        <h3>Referensi</h3>
+        <ol id="refs"></ol>
+      </div>
+      <div>
+        <h3>Institusi</h3>
+        <div class="copy-row"><code id="emailText"></code><button type="button" id="copyEmail" hidden>Salin</button></div>
+        <p style="margin-top:12px" id="footInst"></p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>Halaman ini memperkenalkan produk hasil penelitian. Informasinya bukan saran medis, dan produk ini bukan pengganti obat atau perawatan dari tenaga kesehatan.</p>
+      <a class="btn btn-ghost" href="#beranda" style="min-height:40px;padding:0 18px">Kembali ke atas</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   ISI KONTEN DI SINI
+   Semua teks, angka, dan data interaktif ada di objek CONTENT.
+   Teks dalam [kurung siku] dan angka contoh perlu kamu ganti.
+   Set DRAFT = false jika semua konten sudah final.
+   ===================================================================== */
+const DRAFT = false;
+
+const PH=[3.67,4.17,4.63,5.01,4.73,4.17,4.89,5.24,5.04,5.31,5.53,6.50];
+const OR=[['Aroma',4.05,3.45,4.35],['Rasa',3.15,3.15,3.80],['Kenyamanan',3.85,3.10,3.90]];
+const CONTENT = {
+  brand:'Nginang 2.0',
+  flavors:[
+    {name:'Daun sirih',hex:'#8CC63F',note:'Piper betle: flavonoid, tanin, dan minyak atsiri sebagai antibakteri utama.'},
+    {name:'Serai',hex:'#F5CB2E',note:'Sitral, sitronelol, dan geraniol yang menguatkan daya hambat.'},
+    {name:'Xylitol & sorbitol',hex:'#FF7FA2',note:'Pengganti gula: 20% xylitol dan 15% sorbitol.'},
+    {name:'Gambir',hex:'#B5531F',note:'Tanin 88,22% dan katekin, pendamping sirih dalam tradisi nginang.'},
+    {name:'Vitamin C',hex:'#FF8A1F',note:'Kalsium askorbat 1%, lebih ramah lambung daripada asam askorbat.'}
+  ],
+  marquee:['Daun sirih','Gambir','Serai','Nanoemulsi','Xylitol','Sorbitol','Vitamin C','Anti S. aureus'],
+  benefits:[
+    {key:'antibakteri',icon:'shield',f:0,title:'Antibakteri',short:'Menghambat Staphylococcus aureus',
+     body:'Ekstrak sirih, gambir, dan serai dalam nanoemulsi mengandung tanin, flavonoid, dan terpenoid yang merusak membran atau dinding sel bakteri.',
+     points:['Bahan aktif: Piper betle, Uncaria gambir, Cymbopogon citratus','Bakteri uji: S. aureus, penghuni rongga mulut','Metode: difusi silinder, 37 °C selama 24 jam, kontrol klindamisin'],
+     metric:{value:'8,23 mm',label:'zona hambat F12 (kategori sedang)'}},
+    {key:'gula',icon:'cube',f:2,title:'Rendah gula',short:'Manis tanpa sukrosa',
+     body:'Sukrosa diganti xylitol dan sorbitol. Xylitol tidak bisa difermentasi bakteri mulut dan menekan Streptococcus mutans penyebab karies.',
+     points:['Xylitol 20%: ± 33% lebih sedikit kalori dari gula meja','Sorbitol 15%: manis ± 60% sukrosa, sepertiga kalorinya','Gelatin bloom 200 menutupi rasa pahit dan sepat'],
+     metric:{value:'35%',label:'pemanis pengganti dalam adonan'}},
+    {key:'rasa',icon:'smile',f:4,title:'Rasa dan kenyamanan',short:'Diuji oleh 30 panelis',
+     body:'Nanoemulsi membantu meredam aroma tajam dan rasa pahit ekstrak. F12 paling disukai dibanding F1 dan F5 pada aroma, rasa, dan kenyamanan.',
+     points:['Aroma 4,35 · rasa 3,80 · kenyamanan 3,90 (skala 1–5)','Panelis: siswa, guru, dan orang tua','Semua panelis menandatangani persetujuan (informed consent)'],
+     metric:{value:'30',label:'panelis uji organoleptik'}},
+    {key:'aman',icon:'leaf',f:1,title:'Aman untuk mulut',short:'pH sesuai saliva',
+     body:'Sediaan oral ideal mendekati pH saliva (5–7). F12 memiliki pH tertinggi dari 12 formulasi, dan vitamin C-nya berupa kalsium askorbat yang lebih ramah.',
+     points:['pH F12 = 6,50 (rentang saliva 5–7)','Vitamin C 1% sebagai antioksidan','Tanin, flavonoid, dan terpenoid tetap terjaga'],
+     metric:{value:'6,50',label:'pH formulasi F12'}},
+    {key:'untuk',icon:'users',f:3,title:'Menjaga warisan nginang',short:'Tradisi yang lebih praktis',
+     body:'Nginang sirih berpotensi menjaga kesehatan gigi tetapi makin ditinggalkan generasi muda. Gummy menawarkan cara yang lebih praktis dan higienis.',
+     points:['56,9% penduduk usia ≥3 tahun bermasalah gigi','Hanya 11,2% (± 3 juta orang) yang berobat','Dosis konsumsi harian belum ditetapkan dalam penelitian ini'],
+     metric:{value:'56,9%',label:'penduduk bermasalah gigi'}}
+  ],
+  sugar:{conventionalPerPiece:4,lowPerPiece:2.1,dailyReference:200,cubeGrams:20,
+    referenceNote:'Acuan 200 kcal setara 50 g gula, batas anjuran gula harian (Permenkes No. 30 Tahun 2013).',
+    note:'Sukrosa ≈ 4 kcal/g (nilai umum). Faktor 2,1 kcal/g dihitung dari klaim paper (xylitol ± 33% lebih rendah, sorbitol ± sepertiga kalori) pada rasio 20 : 15. Ini estimasi, bukan hasil uji kalori produk.'},
+  mechanism:[
+    {title:'Gummy dikunyah',text:'Gummy melepaskan nanoemulsi ekstrak sirih, gambir, dan serai ke rongga mulut.'},
+    {title:'Tetesan nano menyebar',text:'Ukuran nano memperluas permukaan kontak dengan bakteri dan biofilm sehingga senyawa aktif lebih mudah menembus.'},
+    {title:'Bakteri terhambat',text:'Tanin, flavonoid, dan terpenoid merusak membran atau dinding sel S. aureus. Zona hambat F12: 8,23 mm.'}
+  ],
+  stats:[
+    {value:56.9,dec:1,suffix:'%',label:'Penduduk usia ≥3 tahun bermasalah gigi',f:3},
+    {value:8.23,dec:2,suffix:' mm',label:'Zona hambat F12 terhadap S. aureus',f:0},
+    {value:6.5,dec:2,suffix:'',label:'pH F12, sesuai rentang saliva 5–7',f:1},
+    {value:0.589,dec:3,suffix:'',label:'Skor De Garmo F12, tertinggi',f:2}
+  ],
+  results:[
+    {tab:'Uji pH',title:'pH tiap formulasi (F1–F12)',unit:'',f:1,
+     note:'Rentang pH saliva normal 5–7. F12 (6,50) tertinggi dan berbeda nyata dari formulasi lain (p < 0,01).',
+     rows:PH.map((v,i)=>({label:'F'+(i+1),value:v,d:2,hl:i===11}))},
+    {tab:'Daya hambat',title:'Zona hambat terhadap S. aureus',unit:'mm',f:0,
+     note:'Kategori: ≤5 mm lemah, 5–10 sedang, 10–20 kuat, ≥20 sangat kuat. Seluruh 12 formulasi berkategori sedang; klindamisin sangat kuat.',
+     rows:[{label:'Batas kategori sedang',value:5,d:0},{label:'Batas kategori kuat',value:10,d:0},{label:'Batas sangat kuat',value:20,d:0},{label:'Nginang 2.0 (F12)',value:8.23,d:2,hl:true},{label:'Klindamisin (kontrol +)',value:37.11,d:2}]},
+    {tab:'Skor De Garmo',title:'Indeks efektivitas De Garmo',unit:'',f:2,
+     note:'Bobot: antibakteri 0,3 · pH 0,3 · organoleptik 0,3 · fitokimia 0,1. F5 unggul di daya hambat, tetapi kalah di pH dan kenyamanan.',
+     rows:[{label:'F1',value:0.261,d:3},{label:'F5',value:0.579,d:3},{label:'F12',value:0.589,d:3,hl:true}]},
+    {tab:'Uji kesukaan',title:'Skor panelis (skala 1–5)',unit:'',f:4,
+     note:'30 panelis menilai tiga formulasi terbaik hasil penyaringan SAW: F1, F5, dan F12.',
+     rows:[].concat.apply([],OR.map(o=>[{label:o[0]+' · F1',value:o[1],d:2},{label:o[0]+' · F5',value:o[2],d:2},{label:o[0]+' · F12',value:o[3],d:2,hl:true}]))}
+  ],
+  quiz:[
+    {q:'Xylitol bisa difermentasi bakteri mulut menjadi asam.',a:false,why:'Xylitol tidak dapat difermentasi bakteri mulut, jadi ramah gigi dan membantu menekan Streptococcus mutans.'},
+    {q:'Semua formulasi gummy ini mengandung tanin, flavonoid, dan terpenoid.',a:true,why:'Ketiganya ditemukan pada seluruh 12 formulasi, artinya proses nanoemulsi tidak menghilangkan senyawa aktif.'},
+    {q:'Daya hambat gummy F12 setara antibiotik klindamisin.',a:false,why:'F12 menghasilkan 8,23 mm (sedang), sedangkan klindamisin 37,11 mm (sangat kuat).'},
+    {q:'pH gummy F12 berada dalam rentang pH saliva normal.',a:true,why:'pH 6,50 berada di rentang 5–7 sehingga aman bagi mukosa mulut.'},
+    {q:'Gummy ini menggantikan sikat gigi.',a:false,why:'Gummy ini dirancang sebagai langkah pencegahan tambahan, bukan pengganti menyikat gigi atau perawatan dokter gigi.'}
+  ],
+  timeline:[
+    {title:'Ekstraksi',period:'Tahap 1 · penelitian Apr–Nov 2026',text:'Daun sirih dan serai dihidrodistilasi dengan alat Clevenger (50 g daun, 250 mL air). Gambir dimaserasi dalam etanol 70% selama 3 hari, lalu dipekatkan.'},
+    {title:'Nanoemulsi',period:'Tahap 2',text:'Fase minyak (sirih + serai) dicampur Tween 80 dan gliserin, ditambah fase air berisi gambir, lalu diultrasonikasi 30 menit. Dibuat 12 formulasi (F1–F12).'},
+    {title:'Uji laboratorium',period:'Tahap 3 · kolaborasi UBAYA',text:'Uji fitokimia, pH, dan daya hambat S. aureus (metode silinder, 37 °C, 24 jam) dengan tiga ulangan, dianalisis ANOVA dan DMRT.'},
+    {title:'Uji sensori dan evaluasi',period:'Tahap 4',text:'Tiga formulasi terbaik (F1, F5, F12) dinilai 30 panelis, lalu dipilih dengan indeks De Garmo. F12 menang dengan skor 0,589.'}
+  ],
+  team:[
+    {name:'Alvaro Gavriell Soputan',role:'Peneliti',org:'Petra Four Christian Junior High School'},
+    {name:'Jizzy Chloe Olivandrea',role:'Peneliti',org:'Petra Four Christian Junior High School'},
+    {name:'Adeline Gricella Setiawan',role:'Peneliti',org:'Petra Four Christian Junior High School'},
+    {name:'Carisa Andreya Yohannes',role:'Peneliti',org:'Petra Four Christian Junior High School'},
+    {name:'Chatarina Hedwig Hasimdjaja',role:'Peneliti',org:'Petra Four Christian Junior High School'},
+    {name:'Adele Gricella Setiawan',role:'Peneliti',org:'Petra Four Christian Junior High School'}
+  ],
+  faq:[
+    {q:'Apakah gummy ini menggantikan sikat gigi?',a:'Tidak. Gummy ini langkah pencegahan tambahan, bukan pengganti menyikat gigi atau pemeriksaan dokter gigi.'},
+    {q:'Kenapa daya hambatnya hanya kategori sedang?',a:'F12 menghasilkan 8,23 mm (kategori sedang, 5–10 mm), sekitar 22% dari klindamisin (37,11 mm). Nilai unggulnya ada pada keseimbangan: pH aman dan rasa paling disukai.'},
+    {q:'Kenapa memakai nanoemulsi?',a:'Nanoemulsi membuat ekstrak lebih stabil dan homogen serta memperluas permukaan kontak dengan bakteri.'},
+    {q:'Berapa gummy yang boleh dikonsumsi per hari?',a:'Belum ditetapkan. Penelitian ini belum menguji dosis konsumsi.'},
+    {q:'Apakah aman untuk anak-anak?',a:'Paper ini belum menguji keamanan pada anak. Xylitol umum dipakai pada permen gummy, tetapi keamanan produk ini perlu diuji lebih lanjut.'},
+    {q:'Apakah produk ini sudah dijual?',a:'Belum. Paper menyebut F12 sebagai kandidat untuk pengembangan lebih lanjut.'}
+  ],
+  about:'Penelitian gummy antibakteri rendah gula berbasis nanoemulsi sirih, gambir, dan serai oleh siswa Petra Four Christian Junior High School, Surabaya, 2026.',
+  institution:'Petra Four Christian Junior High School, Surabaya. Uji laboratorium bekerja sama dengan Universitas Surabaya (UBAYA).',
+  email:'Petra Four Christian Junior High School',
+  references:[
+    'Kemenkes RI (2023). Laporan Tematik Survei Kesehatan Indonesia: Potret Indonesia Sehat.',
+    'Anindita dkk. (2024). Bioprospecting test of Piper betle leaf essential oil against S. aureus. Biosfer 9, 163–171.',
+    'Siamy, R. F. (2019). Formulasi spray nanoemulsi minyak atsiri daun sirih hijau. Skripsi UGM.',
+    'Rahman, H. (2013). Bioaktivitas minyak atsiri sereh terhadap E. coli dan S. aureus.',
+    'Ediningsih & Rahayuningsih (2019). Extraction, isolation, characterisation of catechin gambir. Al-Kimia 7.',
+    'Lee dkk. (2018). Alleviation of ascorbic acid-induced gastric high acidity by calcium ascorbate. Korean J Physiol Pharmacol 22, 35–42.',
+    'Liu dkk. (2019). Food-grade nanoemulsions. Molecules 24, 1–37.'
+  ]
+};
+
+/* Titik manfaat pada gummy 3D (jangan diubah kecuali menambah manfaat baru).
+   p = posisi, n = arah permukaan, yaw = sudut putar agar titik menghadap layar. */
+const HOTSPOTS = [
+  {p:[0.52,0.72,0.63],  n:[0.6,-0.1,0.8], yaw:-0.45},
+  {p:[0,-0.4,0.84],     n:[0,0,1],        yaw:0},
+  {p:[1.26,-0.25,0.2],  n:[1,0.1,0.2],    yaw:-1.0},
+  {p:[0,-0.3,-0.84],    n:[0,0,-1],       yaw:3.1416},
+  {p:[-0.55,-1.45,0.8], n:[0,0.05,1],     yaw:0.35}
+];
+
+const ICONS = {
+  shield:'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+  cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.5 2.4 4 2.4s3-.8 4-2.4"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+  leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-6.5 10-8"/>',
+  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4 0 4.2 1.9 4.2 4.5"/>'
+};
+const icon = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k]+'</svg>';
+
+/* ---------- util ---------- */
+const $ = (s,r) => (r||document).querySelector(s);
+const $$ = (s,r) => Array.from((r||document).querySelectorAll(s));
+const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (n,d) => Number(n).toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d===undefined?1:d});
+const body = document.body;
+if(DRAFT) body.classList.add('is-draft'); else { const d=$('#draft'); if(d) d.hidden=true; }
+
+let flavor = 0;
+let heroBear = null, exBear = null, sim = null;
+
+/* =====================================================================
+   GUMMY BEAR 3D (Three.js)
+   ===================================================================== */
+function createBear(stage, opts){
+  opts = opts || {};
+  const canvas = stage.querySelector('canvas');
+  if(!window.THREE || !canvas) return null;
+  const T = THREE;
+  let renderer;
+  try{
+    renderer = new T.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  }catch(err){ return null; }
+  if(!renderer.getContext()) return null;
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.setClearColor(0x000000,0);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(32,1,0.1,60);
+
+  /* lingkungan pantulan: softbox putih dan sedikit warna agar kilau terlihat seperti permen */
+  const envScene = new T.Scene();
+  envScene.add(new T.Mesh(new T.BoxGeometry(30,30,30), new T.MeshBasicMaterial({color:0x6a64a8, side:T.BackSide})));
+  const panel = (w,h,pos,k,col) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w,h), new T.MeshBasicMaterial({color:new T.Color(col).multiplyScalar(k), side:T.DoubleSide}));
+    m.position.set(pos[0],pos[1],pos[2]); m.lookAt(0,0,0); envScene.add(m);
+  };
+  panel(14,6,[0,12,2],5,0xffffff);
+  panel(5,14,[-12,2,4],3.2,0xfff1e6);
+  panel(4,12,[12,1,-3],2.6,0xd9e6ff);
+  panel(10,4,[0,-8,6],1.2,0xffd6ef);
+  const pm = new T.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(envScene,0.04).texture;
+  pm.dispose();
+
+  const key = new T.DirectionalLight(0xffffff,1.3); key.position.set(3,5,6); scene.add(key);
+  const fill = new T.DirectionalLight(0xbfd0ff,0.45); fill.position.set(-5,1,3); scene.add(fill);
+  scene.add(new T.AmbientLight(0xffffff,0.3));
+
+  /* bahan */
+  const cur = new T.Color(opts.color||'#FF7FA2'), tgt = cur.clone(), tmp = new T.Color();
+  const bodyMat = new T.MeshPhysicalMaterial({
+    color:cur.clone(), roughness:0.24, metalness:0, clearcoat:1, clearcoatRoughness:0.06,
+    sheen:0.6, sheenRoughness:0.5, sheenColor:cur.clone(), emissive:cur.clone(), emissiveIntensity:0.26
+  });
+  const featMat = new T.MeshPhysicalMaterial({color:cur.clone().multiplyScalar(0.2), roughness:0.3, clearcoat:1, clearcoatRoughness:0.1});
+  function applyColor(){
+    bodyMat.color.copy(cur);
+    bodyMat.emissive.copy(cur);
+    bodyMat.sheenColor.copy(cur).lerp(tmp.set(0xffffff),0.35);
+    featMat.color.copy(cur).multiplyScalar(0.2);
+  }
+
+  /* susunan: pivot (putar, melayang) > squash (penyet, berpusat di kaki) > bear */
+  const pivot = new T.Group(); scene.add(pivot);
+  const squash = new T.Group(); squash.position.y = -1.8; pivot.add(squash);
+  const bear = new T.Group(); bear.position.y = 1.8; squash.add(bear);
+
+  const sphere = new T.SphereGeometry(1,64,48);
+  function ell(rx,ry,rz,x,y,z,mat,rot){
+    const m = new T.Mesh(sphere,mat);
+    m.scale.set(rx,ry,rz); m.position.set(x,y,z);
+    if(rot) m.rotation.set(rot[0],rot[1],rot[2]);
+    bear.add(m); return m;
+  }
+  ell(0.95,1.08,0.84, 0,-0.5,0, bodyMat);                 // badan
+  ell(0.82,0.74,0.76, 0,0.78,0.04, bodyMat);              // kepala
+  ell(0.27,0.27,0.2, -0.62,1.38,0, bodyMat);              // telinga
+  ell(0.27,0.27,0.2,  0.62,1.38,0, bodyMat);
+  ell(0.33,0.26,0.24, 0,0.62,0.66, bodyMat);              // moncong
+  ell(0.3,0.62,0.3, -0.98,-0.2,0.18, bodyMat,[0,0,-0.55]); // lengan
+  ell(0.3,0.62,0.3,  0.98,-0.2,0.18, bodyMat,[0,0,0.55]);
+  ell(0.42,0.36,0.55, -0.55,-1.45,0.28, bodyMat,[0,0.25,0]); // kaki
+  ell(0.42,0.36,0.55,  0.55,-1.45,0.28, bodyMat,[0,-0.25,0]);
+  ell(0.075,0.09,0.06, -0.3,0.95,0.7, featMat);           // mata
+  ell(0.075,0.09,0.06,  0.3,0.95,0.7, featMat);
+  ell(0.12,0.085,0.08, 0,0.72,0.86, featMat);             // hidung
+  const mouth = new T.Mesh(new T.TorusGeometry(0.11,0.016,10,28,Math.PI), featMat);
+  mouth.rotation.z = Math.PI; mouth.position.set(0,0.57,0.89); bear.add(mouth);
+
+  /* interaksi */
+  let rotY = opts.startYaw||-0.35, vel = 0, target = null, dragging = false, lastX = 0, moved = 0;
+  let tiltT = 0, idleUntil = 0;
+  let jx = 0, jv = 0; // pegas penyet
+  function poke(){ jv = -6.5; }
+
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; lastX = e.clientX; moved = 0; vel = 0; target = null;
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  canvas.addEventListener('pointermove', e => {
+    if(dragging){
+      const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
+      rotY += dx*0.011; vel = dx*0.011; idleUntil = performance.now()+2600;
+    } else if(e.pointerType === 'mouse'){
+      const r = canvas.getBoundingClientRect();
+      tiltT = ((e.clientY-r.top)/r.height-0.5)*0.35;
+    }
+  });
+  const endDrag = () => {
+    if(!dragging) return; dragging = false;
+    if(moved < 6){ poke(); vel = 0; }
+    idleUntil = performance.now()+2600;
+  };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('pointerleave', () => { if(!dragging) tiltT = 0; });
+
+  /* titik manfaat */
+  const v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3();
+  function updateHotspots(w,h){
+    if(!opts.hotspots) return;
+    const els = opts.hotspots.el.children;
+    bear.updateWorldMatrix(true,false);
+    camera.updateMatrixWorld();
+    camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+    for(let i=0;i<els.length;i++){
+      const H = opts.hotspots.items[i]; if(!H) continue;
+      v1.set(H.p[0],H.p[1],H.p[2]); bear.localToWorld(v1);
+      v2.set(H.n[0],H.n[1],H.n[2]).transformDirection(bear.matrixWorld);
+      v3.copy(camera.position).sub(v1).normalize();
+      const facing = v2.dot(v3);
+      v1.project(camera);
+      const x = (v1.x*0.5+0.5)*w, y = (-v1.y*0.5+0.5)*h;
+      const vis = clamp((facing-0.05)/0.3,0,1);
+      const el = els[i];
+      el.style.setProperty('--x', x.toFixed(1)+'px');
+      el.style.setProperty('--y', y.toFixed(1)+'px');
+      el.style.setProperty('--o', vis.toFixed(2));
+      el.style.setProperty('--s', (0.7+0.3*vis).toFixed(2));
+      el.style.pointerEvents = vis > 0.4 ? 'auto' : 'none';
+    }
+  }
+
+  /* loop */
+  let last = performance.now(), running = false, visible = true, raf = 0;
+  function update(dt,t){
+    const now = performance.now();
+    if(!dragging){
+      if(target !== null){
+        let d = target - rotY; d = Math.atan2(Math.sin(d),Math.cos(d));
+        rotY += d*Math.min(1,dt*6);
+        if(Math.abs(d) < 0.003) target = null;
+      } else {
+        rotY += vel*(dt*60); vel *= Math.pow(0.04,dt);
+        if(Math.abs(vel) < 0.0004) vel = 0;
+        if(opts.autoRotate && !reduceMotion && vel === 0 && now > idleUntil) rotY += dt*0.4;
+      }
+    }
+    pivot.rotation.y = rotY;
+    pivot.rotation.x += (tiltT - pivot.rotation.x)*Math.min(1,dt*5);
+    pivot.position.y = reduceMotion ? 0 : Math.sin(t*1.6)*0.06;
+    jv += (-170*jx - 9*jv)*dt; jx += jv*dt;
+    const br = reduceMotion ? 0 : Math.sin(t*2.1)*0.008;
+    squash.scale.set(1-jx*0.18-br, 1+jx*0.35+br, 1-jx*0.18-br);
+    if(cur.r!==tgt.r || cur.g!==tgt.g || cur.b!==tgt.b){
+      cur.lerp(tgt,Math.min(1,dt*6));
+      if(Math.abs(cur.r-tgt.r)+Math.abs(cur.g-tgt.g)+Math.abs(cur.b-tgt.b) < 0.004) cur.copy(tgt);
+      applyColor();
+    }
+    updateHotspots(stage.clientWidth, stage.clientHeight);
+  }
+  function frame(now){
+    raf = 0;
+    const dt = Math.min(0.05,(now-last)/1000); last = now;
+    update(dt,now/1000);
+    renderer.render(scene,camera);
+    if(running) raf = requestAnimationFrame(frame);
+  }
+  function start(){ if(!running && visible && !document.hidden){ running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop(){ running = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+
+  function resize(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if(!w || !h) return;
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h;
+    camera.position.set(0,0.3,Math.max(8.2,6.4/camera.aspect));
+    camera.lookAt(0,-0.05,0);
+    camera.updateProjectionMatrix();
+    update(0,performance.now()/1000);
+    renderer.render(scene,camera);
+  }
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize',resize);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); },{rootMargin:'120px'}).observe(stage);
+  }
+  document.addEventListener('visibilitychange',()=>{ document.hidden ? stop() : start(); });
+
+  applyColor(); resize(); start();
+
+  return {
+    setColor(hex){ tgt.set(hex); start(); },
+    faceYaw(y){ target = y; idleUntil = performance.now()+2600; start(); },
+    poke(){ poke(); start(); }
+  };
+}
+
+/* =====================================================================
+   SIMULASI BAKTERI (canvas 2D, ilustrasi konsep)
+   ===================================================================== */
+function createSim(canvas, countEl){
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dpr = 1, phase = 0, halo = 0, gscale = 0, t = 0, shown = -1;
+  let bact = [], visible = true, running = false, raf = 0, last = 0;
+  const colors = {bact:'#6A4BD6', ink:'#1A1442'};
+  function readColors(){
+    const cs = getComputedStyle(document.body);
+    colors.bact = cs.getPropertyValue('--bact').trim() || colors.bact;
+    colors.ink = cs.getPropertyValue('--ink').trim() || colors.ink;
+  }
+  function seed(){
+    bact = Array.from({length:34},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,s:10+Math.random()*16,r:5+Math.random()*4,hp:1,w:Math.random()*6}));
+  }
+  function resize(){
+    const r = canvas.getBoundingClientRect(); if(!r.width) return;
+    dpr = Math.min(window.devicePixelRatio||1,2); W = r.width; H = r.height;
+    canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(!bact.length) seed();
+    draw();
+  }
+  function ellipse(x,y,rx,ry,rot,fill){ ctx.beginPath(); ctx.ellipse(x,y,rx,ry,rot||0,0,6.2832); ctx.fillStyle = fill; ctx.fill(); }
+  function drawBear(cx,cy,s,hex){
+    const E = (x,y,rx,ry,rot,f)=>ellipse(cx+x*s,cy-y*s,rx*s,ry*s,rot,f||hex);
+    E(-0.55,-1.45,0.42,0.36,0); E(0.55,-1.45,0.42,0.36,0);
+    E(-0.98,-0.2,0.3,0.62,0.55); E(0.98,-0.2,0.3,0.62,-0.55);
+    E(0,-0.5,0.95,1.08,0);
+    E(-0.62,1.38,0.27,0.27,0); E(0.62,1.38,0.27,0.27,0);
+    E(0,0.78,0.82,0.74,0);
+    E(0,0.62,0.33,0.26,0,'rgba(255,255,255,.22)');
+    E(-0.3,0.95,0.075,0.09,0,'rgba(26,20,66,.75)'); E(0.3,0.95,0.075,0.09,0,'rgba(26,20,66,.75)');
+    E(0,0.72,0.12,0.085,0,'rgba(26,20,66,.75)');
+    E(-0.3,1.0,0.28,0.13,-0.5,'rgba(255,255,255,.5)');
+    E(-0.5,-0.2,0.14,0.45,0.2,'rgba(255,255,255,.35)');
+  }
+  function step(dt){
+    t += dt;
+    gscale += ((phase>=1?1:0)-gscale)*Math.min(1,dt*5);
+    halo += ((phase>=1?1:0)-halo)*Math.min(1,dt*(phase>=1?1.1:4));
+    const R = Math.min(W,H)*0.5*halo;
+    let alive = 0;
+    for(const b of bact){
+      b.a += (Math.random()-0.5)*dt*3.2;
+      b.x += Math.cos(b.a)*b.s*dt; b.y += Math.sin(b.a)*b.s*dt;
+      if(b.x<12){b.x=12;b.a=Math.PI-b.a} else if(b.x>W-12){b.x=W-12;b.a=Math.PI-b.a}
+      if(b.y<12){b.y=12;b.a=-b.a} else if(b.y>H-12){b.y=H-12;b.a=-b.a}
+      const inside = Math.hypot(b.x-W/2,b.y-H/2) < R;
+      if(phase>=2) b.hp -= dt*(inside?0.5:0.17)*(0.7+b.w*0.07); else b.hp += dt*0.7;
+      b.hp = clamp(b.hp,0,1);
+      if(b.hp>0.2) alive++;
+    }
+    if(alive !== shown){ shown = alive; countEl.textContent = alive; }
+  }
+  function draw(){
+    if(!W) return;
+    ctx.clearRect(0,0,W,H);
+    const hex = CONTENT.flavors[flavor].hex;
+    const R = Math.min(W,H)*0.5*halo;
+    if(halo>0.01){
+      const g = ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,R);
+      g.addColorStop(0,hex+'66'); g.addColorStop(1,hex+'00');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W/2,H/2,R,0,6.2832); ctx.fill();
+      ctx.save(); ctx.setLineDash([6,8]); ctx.lineDashOffset = -t*12;
+      ctx.strokeStyle = hex+'AA'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(W/2,H/2,R,0,6.2832); ctx.stroke(); ctx.restore();
+    }
+    for(const b of bact){
+      if(b.hp<=0.01) continue;
+      ctx.save(); ctx.globalAlpha = b.hp; ctx.translate(b.x,b.y); ctx.rotate(b.a);
+      const k = 0.55+0.45*b.hp;
+      ellipse(0,0,b.r*1.7*k,b.r*k,0,colors.bact);
+      ctx.strokeStyle = colors.bact; ctx.lineWidth = 1.2;
+      for(let i=-1;i<=1;i+=2){ ctx.beginPath(); ctx.moveTo(-b.r*1.5*k,i*b.r*0.4); ctx.lineTo(-b.r*2.5*k,i*b.r*(0.8+Math.sin(t*6+b.w)*0.3)); ctx.stroke(); }
+      ctx.restore();
+    }
+    if(gscale>0.02){
+      const s = Math.min(W,H)*0.12*gscale;
+      drawBear(W/2,H/2+s*0.1,s,hex);
+    }
+  }
+  function frame(now){
+    raf = 0; const dt = Math.min(0.05,(now-last)/1000||0.016); last = now;
+    step(dt); draw();
+    if(running) raf = requestAnimationFrame(frame);
+  }
+  function start(){ if(!running && visible && !document.hidden){ running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop(){ running = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+  readColors(); resize();
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  if('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(canvas);
+  document.addEventListener('visibilitychange',()=>{ document.hidden ? stop() : start(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ setTimeout(readColors,50); });
+  new MutationObserver(()=>setTimeout(readColors,50)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  start();
+  return { setPhase(p){ phase = p; start(); }, refresh(){ draw(); } };
+}
+
+/* =====================================================================
+   RENDER KONTEN
+   ===================================================================== */
+/* swatch rasa */
+const swatchBox = $('#swatches');
+swatchBox.innerHTML = CONTENT.flavors.map((f,i)=>'<button class="swatch" type="button" role="radio" aria-checked="false" aria-label="'+f.name+'" data-f="'+i+'" data-i="'+i+'"></button>').join('');
+swatchBox.addEventListener('click',e=>{ const b=e.target.closest('.swatch'); if(b) setFlavor(+b.dataset.i,true); });
+swatchBox.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+  e.preventDefault();
+  const n = CONTENT.flavors.length;
+  setFlavor((flavor+(e.key==='ArrowRight'?1:n-1))%n,true);
+  $$('.swatch',swatchBox)[flavor].focus();
+});
+
+/* marquee */
+(function(){
+  const g = '<div class="marquee-group">'+CONTENT.marquee.map((w,i)=>'<span>'+w+'</span><i data-f="'+(i%5)+'"></i>').join('')+'</div>';
+  $('#marquee').innerHTML = g+g;
+})();
+
+/* kartu rasa */
+$('#flavorGrid').innerHTML = CONTENT.flavors.map((f,i)=>
+  '<button class="flavor-card" type="button" data-f="'+i+'" data-i="'+i+'" aria-pressed="false">'+
+    '<div class="flavor-art"><svg viewBox="0 0 130 150" aria-hidden="true"><use href="#bear"/></svg></div>'+
+    '<h3>'+f.name+'</h3><p>'+f.note+'</p><span class="flavor-state">Pilih bahan</span></button>').join('');
+$('#flavorGrid').addEventListener('click',e=>{
+  const c = e.target.closest('.flavor-card'); if(!c) return;
+  setFlavor(+c.dataset.i,true);
+  showToast('Tema '+CONTENT.flavors[flavor].name+' dipilih');
+});
+
+function setFlavor(i,poke){
+  flavor = i;
+  body.dataset.f = i;
+  $('#flavorName').textContent = CONTENT.flavors[i].name;
+  $$('.swatch').forEach((b,k)=>{ b.setAttribute('aria-checked',k===i); b.tabIndex = k===i?0:-1; });
+  $$('.flavor-card').forEach((c,k)=>{ c.setAttribute('aria-pressed',k===i); $('.flavor-state',c).textContent = k===i?'Bahan terpilih':'Pilih bahan'; });
+  if(heroBear){ heroBear.setColor(CONTENT.flavors[i].hex); if(poke) heroBear.poke(); }
+  if(sim) sim.refresh();
+}
+
+/* penjelajah manfaat */
+const exTabs = $('#exTabs'), exCard = $('#exCard'), exHot = $('#exHotspots');
+exTabs.innerHTML = CONTENT.benefits.map((b,i)=>
+  '<button class="tab" type="button" role="tab" data-f="'+b.f+'" data-i="'+i+'" aria-selected="false" aria-controls="exCard"><span class="dot"></span>'+b.title+'</button>').join('');
+exHot.innerHTML = CONTENT.benefits.map((b,i)=>
+  '<button class="hs" type="button" data-f="'+b.f+'" data-i="'+i+'" aria-pressed="false" aria-label="'+b.title+'">'+(i+1)+'</button>').join('');
+let bi = 0;
+function renderEx(i,fromBear){
+  bi = i;
+  const b = CONTENT.benefits[i];
+  $$('.tab',exTabs).forEach((t,k)=>{ t.setAttribute('aria-selected',k===i); t.tabIndex = k===i?0:-1; });
+  $$('.hs',exHot).forEach((h,k)=>h.setAttribute('aria-pressed',k===i));
+  exCard.dataset.f = b.f;
+  exCard.innerHTML =
+    '<div class="ex-top"><div class="ex-ico">'+icon(b.icon)+'</div><div><h3>'+b.title+'</h3><div class="ex-short">'+b.short+'</div></div></div>'+
+    '<p class="ex-body">'+b.body+'</p>'+
+    '<ul class="points">'+b.points.map(p=>'<li>'+p+'</li>').join('')+'</ul>'+
+    '<div class="metric"><b>'+b.metric.value+'</b><span>'+b.metric.label+'</span></div>';
+  exCard.classList.remove('swap'); void exCard.offsetWidth; exCard.classList.add('swap');
+  if(exBear){ exBear.setColor(CONTENT.flavors[b.f].hex); exBear.faceYaw(HOTSPOTS[i].yaw); }
+}
+exTabs.addEventListener('click',e=>{ const t=e.target.closest('.tab'); if(t) renderEx(+t.dataset.i); });
+exTabs.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+  e.preventDefault();
+  const n = CONTENT.benefits.length;
+  renderEx((bi+(e.key==='ArrowRight'?1:n-1))%n);
+  $$('.tab',exTabs)[bi].focus();
+});
+exHot.addEventListener('click',e=>{ const h=e.target.closest('.hs'); if(h) renderEx(+h.dataset.i); });
+$('#exPrev').addEventListener('click',()=>renderEx((bi+CONTENT.benefits.length-1)%CONTENT.benefits.length));
+$('#exNext').addEventListener('click',()=>renderEx((bi+1)%CONTENT.benefits.length));
+
+/* kalkulator gula */
+const S = CONTENT.sugar;
+const piecesEl = $('#pieces');
+function cubesHTML(g){
+  const count = Math.min(24,g/S.cubeGrams), full = Math.floor(count), part = count-full;
+  let h = '';
+  for(let i=0;i<full;i++) h += '<span class="cube"></span>';
+  if(part>0.04) h += '<span class="cube" style="--fill:'+part.toFixed(2)+'"></span>';
+  return h;
+}
+function renderSugar(){
+  const n = +piecesEl.value;
+  const conv = n*S.conventionalPerPiece, low = n*S.lowPerPiece, diff = conv-low;
+  const pct = Math.round((1-S.lowPerPiece/S.conventionalPerPiece)*100);
+  $('#piecesOut').textContent = n;
+  $('#sgConv').textContent = fmt(conv,0)+' kcal';
+  $('#sgLow').textContent = fmt(low,0)+' kcal';
+  $('#barConv').style.setProperty('--w',clamp(conv/S.dailyReference*100,0,100)+'%');
+  $('#barLow').style.setProperty('--w',clamp(low/S.dailyReference*100,0,100)+'%');
+  $('#cubesConv').innerHTML = cubesHTML(conv);
+  $('#cubesLow').innerHTML = cubesHTML(low);
+  $('#sgResult').textContent = 'Dengan '+n+' g pemanis per hari, kalori turun sekitar '+fmt(diff,0)+' kcal ('+pct+'% lebih rendah).';
+}
+$('#sgRefText').textContent = 'Acuan '+S.dailyReference+' kcal (≈ 50 g gula)';
+$('#cubeKey').textContent = '1 kubus = '+S.cubeGrams+' kcal.';
+$('#sgNote').textContent = S.referenceNote+' '+S.note;
+piecesEl.addEventListener('input',renderSugar);
+
+/* cara kerja */
+const mechBox = $('#mechSteps');
+mechBox.innerHTML = CONTENT.mechanism.map((m,i)=>
+  '<button class="step" type="button" data-i="'+i+'" aria-current="'+(i===0)+'"><span class="step-n">'+(i+1)+'</span><span><h3>'+m.title+'</h3><p>'+m.text+'</p></span></button>').join('');
+let mechTimers = [];
+function setPhase(p){
+  $$('.step',mechBox).forEach((s,k)=>s.setAttribute('aria-current',k===p));
+  if(sim) sim.setPhase(p);
+}
+function clearMech(){ mechTimers.forEach(clearTimeout); mechTimers = []; }
+mechBox.addEventListener('click',e=>{ const s=e.target.closest('.step'); if(s){ clearMech(); setPhase(+s.dataset.i); } });
+$('#mechReset').addEventListener('click',()=>{ clearMech(); setPhase(0); });
+$('#mechPlay').addEventListener('click',()=>{
+  clearMech(); setPhase(0);
+  mechTimers.push(setTimeout(()=>setPhase(1),1400));
+  mechTimers.push(setTimeout(()=>setPhase(2),4200));
+});
+
+/* statistik */
+$('#stats').innerHTML = CONTENT.stats.map((s,i)=>
+  '<div class="stat" data-f="'+s.f+'"><div class="stat-num" data-i="'+i+'">'+fmt(s.value,s.dec||0)+s.suffix+'</div><div class="stat-label">'+s.label+'</div><span class="tag sample-tag" style="justify-self:start">Contoh</span></div>').join('');
+function countUp(el){
+  const s = CONTENT.stats[+el.dataset.i], d = s.dec||0;
+  if(reduceMotion) return;
+  const t0 = performance.now(), dur = 1300;
+  (function tick(now){
+    const k = clamp((now-t0)/dur,0,1), e = 1-Math.pow(1-k,3);
+    el.textContent = fmt(s.value*e,d)+s.suffix;
+    if(k<1) requestAnimationFrame(tick);
+  })(t0);
+}
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ countUp(en.target); io.unobserve(en.target); } }),{threshold:0.6});
+  $$('.stat-num').forEach(n=>io.observe(n));
+}
+
+/* grafik hasil */
+const resTabs = $('#resTabs');
+resTabs.innerHTML = CONTENT.results.map((r,i)=>
+  '<button class="tab" type="button" role="tab" data-f="'+r.f+'" data-i="'+i+'" aria-selected="false"><span class="dot"></span>'+r.tab+'</button>').join('');
+function niceMax(x){
+  const p = Math.pow(10,Math.floor(Math.log10(x))), n = x/p;
+  const s = [1,2,2.5,5,10].find(v=>v>=n);
+  return s*p;
+}
+let ri = 0;
+function renderChart(i){
+  ri = i;
+  const r = CONTENT.results[i];
+  $$('.tab',resTabs).forEach((t,k)=>{ t.setAttribute('aria-selected',k===i); t.tabIndex = k===i?0:-1; });
+  $('#resPanel').dataset.f = r.f;
+  $('#chartTitle').textContent = r.title;
+  $('#chartNote').textContent = r.note;
+  const max = niceMax(Math.max.apply(null,r.rows.map(x=>x.value))*1.12 || 1);
+  const dec = max<2 ? 2 : (max<10 ? 1 : 0);
+  const lines = [0,1,2,3,4].map(k=>'<i class="gridline" style="left:'+(k*25)+'%"></i>').join('');
+  const rows = r.rows.map(x=>
+    '<div class="bar'+(x.hl?' hl':'')+'" data-w="'+(x.value/max*100)+'"><div class="bar-fill"></div><span class="bar-val">'+fmt(x.value,x.d!==undefined?x.d:(x.value%1?1:0))+(r.unit?' '+r.unit:'')+'</span></div>').join('');
+  const ticks = [0,1,2,3,4].map(k=>'<span style="left:'+(k*25)+'%">'+fmt(max*k/4,dec)+'</span>').join('');
+  $('#chart').innerHTML =
+    '<div class="chart-labels">'+r.rows.map(x=>'<span>'+x.label+'</span>').join('')+'</div>'+
+    '<div class="chart-plot"><div class="rows">'+lines+rows+'</div><div class="ticks" aria-hidden="true">'+ticks+'</div></div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    $$('#chart .bar').forEach(b=>{
+      const w = b.dataset.w+'%';
+      $('.bar-fill',b).style.width = w;
+      b.style.setProperty('--w',w);
+    });
+  }));
+}
+resTabs.addEventListener('click',e=>{ const t=e.target.closest('.tab'); if(t) renderChart(+t.dataset.i); });
+resTabs.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+  e.preventDefault();
+  const n = CONTENT.results.length;
+  renderChart((ri+(e.key==='ArrowRight'?1:n-1))%n);
+  $$('.tab',resTabs)[ri].focus();
+});
+
+/* kuis */
+const quizBox = $('#quiz');
+let qi = 0, score = 0, answered = false;
+function renderQuiz(){
+  const Q = CONTENT.quiz;
+  if(qi >= Q.length){
+    quizBox.innerHTML =
+      '<span class="eyebrow">Hasil kuis</span><div class="q-score">'+score+' / '+Q.length+'</div>'+
+      '<p class="q-text">'+(score===Q.length?'Sempurna. Kamu sudah paham dasar-dasarnya.':score>=Math.ceil(Q.length/2)?'Bagus. Beberapa hal masih bisa kamu pelajari lagi di halaman ini.':'Jelajahi lagi bagian manfaat dan cara kerja, lalu coba kuis ini sekali lagi.')+'</p>'+
+      '<button class="btn btn-primary" type="button" data-act="restart" style="justify-self:start">Ulangi kuis</button>';
+    return;
+  }
+  const q = Q[qi];
+  answered = false;
+  quizBox.innerHTML =
+    '<div class="q-dots" aria-hidden="true">'+Q.map((_,k)=>'<i class="'+(k<qi?'done':k===qi?'now':'')+'"></i>').join('')+'</div>'+
+    '<p class="q-text">'+q.q+'</p>'+
+    '<div class="q-actions"><button class="q-btn" type="button" data-ans="false">Mitos</button><button class="q-btn" type="button" data-ans="true">Fakta</button></div>'+
+    '<div class="q-feedback" id="qFeedback" aria-live="polite">Pilih Mitos atau Fakta.</div>';
+}
+quizBox.addEventListener('click',e=>{
+  const act = e.target.closest('[data-act]');
+  if(act){
+    if(act.dataset.act==='restart'){ qi=0; score=0; renderQuiz(); }
+    if(act.dataset.act==='next'){ qi++; renderQuiz(); }
+    return;
+  }
+  const btn = e.target.closest('.q-btn');
+  if(!btn || answered) return;
+  answered = true;
+  const q = CONTENT.quiz[qi], pick = btn.dataset.ans==='true', ok = pick===q.a;
+  if(ok) score++;
+  $$('.q-btn',quizBox).forEach(b=>{
+    b.disabled = true;
+    if((b.dataset.ans==='true')===q.a) b.classList.add('right'); else b.classList.add('wrong');
+  });
+  $('#qFeedback').innerHTML = '<strong>'+(ok?'Tepat.':'Belum tepat.')+' Ini '+(q.a?'fakta':'mitos')+'.</strong>'+q.why+
+    '<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-act="next" style="min-height:44px">'+(qi===CONTENT.quiz.length-1?'Lihat hasil':'Pertanyaan berikutnya')+'</button></div>';
+});
+
+/* linimasa */
+const tlTrack = $('#tlTrack'), tlCard = $('#tlCard');
+tlTrack.insertAdjacentHTML('beforeend', CONTENT.timeline.map((s,i)=>
+  '<button class="tl-step" type="button" role="tab" data-i="'+i+'" aria-selected="false"><span class="tl-dot">'+(i+1)+'</span><span class="t">'+s.title+'</span></button>').join(''));
+let ti = 0;
+function renderTL(i){
+  ti = i;
+  const s = CONTENT.timeline[i];
+  $$('.tl-step',tlTrack).forEach((b,k)=>{ b.setAttribute('aria-selected',k===i); b.classList.toggle('past',k<i); b.tabIndex = k===i?0:-1; });
+  $('#tlFill').style.width = (i/(CONTENT.timeline.length-1)*100)+'%';
+  tlCard.innerHTML = '<span class="per">'+s.period+'</span><h3>'+s.title+'</h3><p>'+s.text+'</p>';
+}
+tlTrack.addEventListener('click',e=>{ const b=e.target.closest('.tl-step'); if(b) renderTL(+b.dataset.i); });
+tlTrack.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+  e.preventDefault();
+  const n = CONTENT.timeline.length;
+  renderTL(clamp(ti+(e.key==='ArrowRight'?1:-1),0,n-1));
+  $$('.tl-step',tlTrack)[ti].focus();
+});
+
+/* tim, FAQ, footer */
+$('#team').innerHTML = CONTENT.team.map((p,i)=>{
+  const ini = (p.name.replace(/[\[\]]/g,'').trim().charAt(0)||'?').toUpperCase();
+  return '<div class="person" data-f="'+(i*2%5)+'"><div class="avatar">'+ini+'</div><div><h3>'+p.name+'</h3><p>'+p.role+'</p><p>'+p.org+'</p></div></div>';
+}).join('');
+$('#faqList').innerHTML = CONTENT.faq.map((f,i)=>
+  '<details data-f="'+(i%5)+'"><summary>'+f.q+'<span class="plus" aria-hidden="true"></span></summary><div class="ans">'+f.a+'</div></details>').join('');
+$('#footAbout').textContent = CONTENT.about;
+$('#footInst').textContent = CONTENT.institution;
+$('#emailText').textContent = CONTENT.email;
+$('#refs').innerHTML = CONTENT.references.map(r=>'<li>'+r+'</li>').join('');
+
+/* toast */
+let toastT = 0;
+function showToast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'),2200);
+}
+$('#copyEmail').addEventListener('click',()=>{
+  const txt = CONTENT.email;
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#emailText')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); showToast('Teks dipilih, tekan salin'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast('Email disalin'),fallback);
+  } else fallback();
+});
+
+/* banner draf, menu, progres, scroll-spy */
+$('#draftClose').addEventListener('click',()=>{ $('#draft').hidden = true; });
+const menuBtn = $('#menuBtn'), menu = $('#menu');
+menuBtn.addEventListener('click',()=>{
+  const open = menu.hidden;
+  menu.hidden = !open;
+  menuBtn.setAttribute('aria-expanded',open);
+});
+menu.addEventListener('click',e=>{ if(e.target.closest('a')){ menu.hidden = true; menuBtn.setAttribute('aria-expanded','false'); } });
+const bar = $('#progress');
+let ticking = false;
+window.addEventListener('scroll',()=>{
+  if(ticking) return; ticking = true;
+  requestAnimationFrame(()=>{
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h>0 ? clamp(scrollY/h,0,1)*100 : 0)+'%';
+    ticking = false;
+  });
+},{passive:true});
+if('IntersectionObserver' in window){
+  const links = $$('#links a');
+  const spy = new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){ links.forEach(a=>a.setAttribute('aria-current', a.getAttribute('href')==='#'+en.target.id)); }
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(a=>{ const s = $(a.getAttribute('href')); if(s) spy.observe(s); });
+}
+
+/* =====================================================================
+   MULAI
+   ===================================================================== */
+heroBear = createBear($('#heroStage'),{color:CONTENT.flavors[flavor].hex,autoRotate:true,startYaw:-0.4});
+if(!heroBear) $('#heroFallback').hidden = false;
+
+exBear = createBear($('#exStage'),{color:CONTENT.flavors[CONTENT.benefits[0].f].hex,startYaw:HOTSPOTS[0].yaw,hotspots:{el:exHot,items:HOTSPOTS}});
+if(!exBear){ $('#exFallback').hidden = false; exHot.hidden = true; }
+
+sim = createSim($('#simCanvas'),$('#simCount'));
+
+setFlavor(flavor);
+renderEx(0);
+renderSugar();
+renderChart(0);
+renderQuiz();
+renderTL(0);
+setPhase(0);
+})();
+</script>
+
+</body></html>
