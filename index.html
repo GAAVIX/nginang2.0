@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nginang 2.0 — Gummy Antibakteri Rendah Gula</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nginang 2.0 — Low-Sugar Antibacterial Gummy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Nginang 2.0: gummy rendah gula berbasis nanoemulsi sirih, gambir, dan serai untuk menghambat Staphylococcus aureus.">
+<meta name="description" content="Nginang 2.0: a low-sugar gummy formulated with betel leaf, gambier, and lemongrass nanoemulsion to inhibit Staphylococcus aureus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
 <style>
-/* Layout: hero asimetris (teks kiri, gummy 3D kanan), lalu pita-pita section.
-   Warna halaman mengikuti rasa gummy yang dipilih (data-f di <body>). */
+/* Layout: asymmetric hero (text left, 3D gummy right), followed by section bands.
+   Page accent colors dynamically match the selected gummy ingredient (data-f on <body>). */
 :root{
   --bg:#F6F4FF; --surface:#FFFFFF; --surface-2:#ECE8FB; --ink:#1A1442; --ink-2:#4A446F; --line:#DAD5F0;
   --f0:#8CC63F; --f1:#F5CB2E; --f2:#FF7FA2; --f3:#B5531F; --f4:#FF8A1F;
@@ -65,7 +65,7 @@ h2{font:800 clamp(30px,4.6vw,52px)/1.04 var(--font-display);letter-spacing:-.02e
 .tag{display:inline-block;font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
 body:not(.is-draft) .sample-tag{display:none}
 
-/* tombol */
+/* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;font:700 15px var(--font-body);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background-color .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--f);color:var(--f-on);box-shadow:0 10px 24px -10px color-mix(in srgb,var(--f) 80%,#000)}
@@ -73,13 +73,13 @@ body:not(.is-draft) .sample-tag{display:none}
 .btn-ghost:hover{border-color:var(--f)}
 .btn svg{width:18px;height:18px}
 
-/* banner draf */
+/* draft banner */
 .draft{background:var(--ink);color:var(--bg);font-size:13px}
 .draft .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:9px}
 .draft p{line-height:1.4}
 .draft button{flex:none;background:transparent;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);color:var(--bg);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:12px}
 
-/* navigasi */
+/* navigation */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px var(--font-display);letter-spacing:-.02em}
@@ -119,7 +119,7 @@ h1 .hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--f) 70%
 .swatch:hover{transform:translateY(-3px) scale(1.07)}
 .swatch[aria-checked="true"]{outline:3px solid var(--ink);outline-offset:3px}
 
-/* panggung 3D */
+/* 3D stage */
 .stage{position:relative;width:100%;aspect-ratio:1/1.08;max-height:min(700px,82vh);touch-action:pan-y}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 .stage canvas:active{cursor:grabbing}
@@ -140,7 +140,7 @@ h1 .hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--f) 70%
 .marquee-group span{font:800 clamp(20px,2.6vw,30px) var(--font-display);letter-spacing:-.02em;white-space:nowrap}
 .marquee-group i{width:14px;height:14px;border-radius:50%;background:var(--f);flex:none}
 
-/* penjelajah manfaat */
+/* benefits explorer */
 .explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
 .hotspots{position:absolute;inset:0;pointer-events:none}
 .hs{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:2.5px solid #fff;background:var(--f);color:var(--f-on);display:grid;place-items:center;font:500 14px var(--font-mono);cursor:pointer;box-shadow:0 6px 16px rgba(20,10,60,.35);
@@ -173,7 +173,7 @@ h1 .hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--f) 70%
 .ex-nav{display:flex;gap:10px}
 .ex-nav .btn{min-height:44px;padding:0 18px}
 
-/* gula */
+/* sugar calculator */
 .sugar-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3vw,36px);box-shadow:var(--shadow);min-width:0}
 .slider-box{display:grid;gap:14px}
@@ -199,7 +199,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--f);cursor:pointer}
 .cubes.low{--cc:var(--f)}
 .cube-key{font:500 12px var(--font-mono);color:var(--ink-2)}
 
-/* cara kerja */
+/* mechanism */
 .mech{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
 .sim{position:relative;border-radius:30px;background:var(--surface);border:1px solid var(--line);overflow:hidden;aspect-ratio:4/3.2;box-shadow:var(--shadow)}
 .sim canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -217,7 +217,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--f);cursor:pointer}
 .step[aria-current="true"] .step-n{background:var(--f);color:var(--f-on)}
 .mech-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 
-/* hasil */
+/* results */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:8px;align-content:start}
 .stat-num{font:800 clamp(38px,4.6vw,54px)/1 var(--font-display);letter-spacing:-.04em;color:var(--f-text);font-variant-numeric:tabular-nums}
@@ -241,7 +241,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--f);cursor:pointer}
 .ticks span:last-child{transform:translateX(-100%)}
 .chart-note{margin-top:14px;font-size:13.5px;color:var(--ink-2)}
 
-/* rasa */
+/* ingredients/flavors */
 .flavor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .flavor-card{display:grid;gap:12px;justify-items:start;text-align:left;padding:22px;border-radius:28px;background:var(--surface);border:1.5px solid var(--line);cursor:pointer;transition:transform .25s,border-color .2s,box-shadow .25s}
 .flavor-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow)}
@@ -253,7 +253,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--f);cursor:pointer}
 .flavor-card p{font-size:14px;color:var(--ink-2)}
 .flavor-state{font:500 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--f-text)}
 
-/* kuis */
+/* quiz */
 .quiz-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 .quiz-card{display:grid;gap:22px;min-height:340px;align-content:start}
 .q-dots{display:flex;gap:8px}
@@ -271,7 +271,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--f);cursor:pointer}
 .q-feedback strong{display:block;font-family:var(--font-display);font-size:18px;margin-bottom:2px}
 .q-score{font:800 clamp(56px,9vw,96px)/1 var(--font-display);letter-spacing:-.04em;color:var(--f-text)}
 
-/* linimasa */
+/* timeline */
 .tl-track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
 .tl-line{position:absolute;left:8%;right:8%;top:24px;height:4px;border-radius:4px;background:var(--line)}
 .tl-line i{display:block;height:100%;width:0;border-radius:4px;background:var(--f);transition:width .5s cubic-bezier(.2,.8,.2,1)}
@@ -285,7 +285,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--f);cursor:pointer}
 .tl-card .per{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--f-text)}
 .tl-card p{color:var(--ink-2);max-width:62ch}
 
-/* tim */
+/* team */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .person{display:grid;gap:14px;padding:24px;border-radius:26px;background:var(--surface);border:1px solid var(--line)}
 .avatar{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--f);color:var(--f-on);font:800 24px var(--font-display)}
@@ -354,37 +354,37 @@ details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
 
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bear" viewBox="0 0 130 150"><g fill="currentColor"><circle cx="38" cy="22" r="14"/><circle cx="92" cy="22" r="14"/><ellipse cx="65" cy="45" rx="35" ry="30"/><ellipse cx="65" cy="100" rx="34" ry="40"/><ellipse cx="25" cy="88" rx="11" ry="22" transform="rotate(25 25 88)"/><ellipse cx="105" cy="88" rx="11" ry="22" transform="rotate(-25 105 88)"/><ellipse cx="46" cy="136" rx="17" ry="12"/><ellipse cx="84" cy="136" rx="17" ry="12"/></g><g fill="#1A1442"><circle cx="52" cy="40" r="3.6"/><circle cx="78" cy="40" r="3.6"/><ellipse cx="65" cy="52" rx="6" ry="4.2"/></g><ellipse cx="50" cy="30" rx="8" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 50 30)"/></symbol></svg>
-<!-- Banner mode draf: hapus bagian ini atau set DRAFT = false di script jika konten sudah final -->
+<!-- Draft mode banner: remove this section or set DRAFT = false in the script once content is finalized -->
 <div class="draft" id="draft" role="note" hidden>
   <div class="wrap">
-    <p><strong>Mode draf.</strong> Teks dalam kurung siku dan semua angka masih contoh. Ganti dengan hasil penelitianmu di objek <code>CONTENT</code> pada bagian script.</p>
-    <button type="button" id="draftClose">Tutup</button>
+    <p><strong>Draft mode.</strong> Text in brackets and all figures are placeholders. Replace them with your research results in the <code>CONTENT</code> object within the script.</p>
+    <button type="button" id="draftClose">Dismiss</button>
   </div>
 </div>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#beranda" aria-label="Nginang 2.0, ke beranda">
+    <a class="brand" href="#beranda" aria-label="Nginang 2.0, back to top">
       <svg viewBox="0 0 130 150" aria-hidden="true"><use href="#bear"/></svg>
-      <span>Nginang 2.0</span><!-- ISI: nama produk -->
+      <span>Nginang 2.0</span><!-- ENTRY: product name -->
     </a>
-    <nav class="links" aria-label="Navigasi utama" id="links">
-      <a href="#manfaat">Manfaat</a>
-      <a href="#gula">Gula</a>
-      <a href="#cara-kerja">Cara kerja</a>
-      <a href="#hasil">Hasil</a>
-      <a href="#rasa">Bahan</a>
-      <a href="#kuis">Kuis</a>
+    <nav class="links" aria-label="Main navigation" id="links">
+      <a href="#manfaat">Benefits</a>
+      <a href="#gula">Sugar</a>
+      <a href="#cara-kerja">Mechanism</a>
+      <a href="#hasil">Results</a>
+      <a href="#rasa">Ingredients</a>
+      <a href="#kuis">Quiz</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Buka menu">
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
   <div class="mobile-menu" id="menu" hidden>
     <div class="wrap">
-      <a href="#manfaat">Manfaat</a><a href="#gula">Gula</a><a href="#cara-kerja">Cara kerja</a>
-      <a href="#hasil">Hasil</a><a href="#rasa">Bahan</a><a href="#kuis">Kuis</a><a href="#faq">FAQ</a>
+      <a href="#manfaat">Benefits</a><a href="#gula">Sugar</a><a href="#cara-kerja">Mechanism</a>
+      <a href="#hasil">Results</a><a href="#rasa">Ingredients</a><a href="#kuis">Quiz</a><a href="#faq">FAQ</a>
     </div>
   </div>
   <div class="progress" id="progress"></div>
@@ -395,85 +395,85 @@ details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
 <section class="hero" id="beranda">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Riset Petra 4 x UBAYA · 2026</span>
-      <h1>Tradisi nginang, kini jadi gummy yang melawan <span class="hl">bakteri</span> mulut.</h1>
-      <p class="lead">Gummy rendah gula dari nanoemulsi sirih, gambir, dan serai. Putar gummy 3D, pilih bahan, lalu jelajahi manfaat, data penelitian, dan cara kerjanya.</p>
+      <span class="eyebrow">Petra 4 x UBAYA Research · 2026</span>
+      <h1>The nginang tradition, reimagined as a gummy that fights oral <span class="hl">bacteria</span>.</h1>
+      <p class="lead">A low-sugar gummy formulated with betel leaf, gambier, and lemongrass nanoemulsion. Rotate the 3D gummy, select an ingredient, and explore its benefits, research data, and mechanism of action.</p>
       <div class="chips">
-        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg></i>Rendah gula</span>
-        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg></i>Antibakteri</span>
-        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v6L4 19a2 2 0 002 3h12a2 2 0 002-3l-5-10V3M8 3h8"/></svg></i>Nanoemulsi</span>
+        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg></i>Low sugar</span>
+        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg></i>Antibacterial</span>
+        <span class="chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v6L4 19a2 2 0 002 3h12a2 2 0 002-3l-5-10V3M8 3h8"/></svg></i>Nanoemulsion</span>
       </div>
       <div class="picker">
-        <div class="picker-label">Jelajahi Bahan: <strong id="flavorName">Daun sirih</strong></div>
-        <div class="swatches" id="swatches" role="radiogroup" aria-label="Pilih bahan"></div>
+        <div class="picker-label">Explore Ingredient: <strong id="flavorName">Betel leaf</strong></div>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Select ingredient"></div>
       </div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#manfaat">Jelajahi manfaat
+        <a class="btn btn-primary" href="#manfaat">Explore benefits
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-ghost" href="#hasil">Lihat hasil penelitian</a>
+        <a class="btn btn-ghost" href="#hasil">View research findings</a>
       </div>
     </div>
     <div>
       <div class="stage" id="heroStage">
         <div class="stage-ring"></div><div class="stage-ring r2"></div>
         <div class="stage-shadow"></div>
-        <canvas id="heroCanvas" aria-label="Gummy bear 3D. Seret untuk memutar, klik untuk memencet." role="img"></canvas>
+        <canvas id="heroCanvas" aria-label="3D gummy bear. Drag to rotate, click to squish." role="img"></canvas>
         <svg class="fallback" id="heroFallback" viewBox="0 0 130 150" aria-hidden="true" hidden><use href="#bear"/></svg>
-        <span class="float-chip c1"><i></i>pH 6,50</span>
-        <span class="float-chip c2"><i></i>Zona hambat 8,23 mm</span>
+        <span class="float-chip c1"><i></i>pH 6.50</span>
+        <span class="float-chip c2"><i></i>Inhibition zone 8.23 mm</span>
       </div>
-      <p class="hint">Seret untuk memutar &middot; klik untuk memencet</p>
+      <p class="hint">Drag to rotate · click to squish</p>
     </div>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
-<!-- MANFAAT -->
+<!-- BENEFITS -->
 <section class="band" id="manfaat">
   <div class="wrap">
     <header class="sec-head">
-      <span class="eyebrow">Jelajahi manfaat</span>
-      <h2>Putar si gummy, temukan manfaatnya</h2>
-      <p class="lead">Klik angka pada gummy atau pilih tab di sebelahnya. Satu manfaat tersembunyi ada di bagian belakang.</p>
+      <span class="eyebrow">Explore benefits</span>
+      <h2>Rotate the gummy, discover its benefits</h2>
+      <p class="lead">Click a number on the gummy or select a tab alongside it. One hidden benefit is located on the back.</p>
     </header>
     <div class="explorer">
       <div>
         <div class="stage" id="exStage">
           <div class="stage-ring"></div>
           <div class="stage-shadow"></div>
-          <canvas id="exCanvas" aria-label="Gummy bear 3D interaktif dengan titik manfaat" role="img"></canvas>
+          <canvas id="exCanvas" aria-label="Interactive 3D gummy bear with benefit markers" role="img"></canvas>
           <svg class="fallback" id="exFallback" viewBox="0 0 130 150" aria-hidden="true" hidden><use href="#bear"/></svg>
           <div class="hotspots" id="exHotspots"></div>
         </div>
-        <p class="hint">Seret untuk memutar &middot; klik angka untuk detail</p>
+        <p class="hint">Drag to rotate · click a number for details</p>
       </div>
       <div class="ex-panel">
-        <div class="tabs" id="exTabs" role="tablist" aria-label="Daftar manfaat"></div>
+        <div class="tabs" id="exTabs" role="tablist" aria-label="Benefits list"></div>
         <article class="ex-card" id="exCard" role="tabpanel" aria-live="polite"></article>
         <div class="ex-nav">
-          <button class="btn btn-ghost" type="button" id="exPrev">Sebelumnya</button>
-          <button class="btn btn-primary" type="button" id="exNext">Berikutnya</button>
+          <button class="btn btn-ghost" type="button" id="exPrev">Previous</button>
+          <button class="btn btn-primary" type="button" id="exNext">Next</button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- GULA -->
+<!-- SUGAR -->
 <section class="band alt" id="gula">
   <div class="wrap">
     <header class="sec-head">
-      <span class="eyebrow">Kalkulator kalori pemanis</span>
-      <h2>Berapa kalori pemanis yang bisa dihemat?</h2>
-      <p class="lead">Geser jumlah pemanis per hari, lalu bandingkan kalori gula pasir dengan campuran xylitol + sorbitol seperti pada formula Nginang 2.0.</p>
+      <span class="eyebrow">Sweetener calorie calculator</span>
+      <h2>How many sweetener calories can you save?</h2>
+      <p class="lead">Adjust the daily sweetener intake to compare the calories of table sugar with the xylitol + sorbitol blend used in the Nginang 2.0 formulation.</p>
     </header>
     <div class="sugar-grid">
       <div class="panel">
         <div class="slider-box">
           <div class="slider-top">
-            <label for="pieces">Pemanis per hari (gram)</label>
+            <label for="pieces">Sweetener per day (grams)</label>
             <output for="pieces" id="piecesOut">10</output>
           </div>
           <input type="range" id="pieces" min="1" max="30" value="10" step="1">
@@ -484,7 +484,7 @@ details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
       </div>
       <div class="panel">
         <div class="sg-block">
-          <div class="sg-head"><h3>Gula pasir (sukrosa)</h3><strong id="sgConv">0 g</strong></div>
+          <div class="sg-head"><h3>Table sugar (sucrose)</h3><strong id="sgConv">0 g</strong></div>
           <div class="sg-track"><div class="sg-fill conv" id="barConv"></div></div>
           <div class="cubes conv" id="cubesConv"></div>
         </div>
@@ -500,93 +500,93 @@ details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
   </div>
 </section>
 
-<!-- CARA KERJA -->
+<!-- MECHANISM -->
 <section class="band" id="cara-kerja">
   <div class="wrap">
     <header class="sec-head">
-      <span class="eyebrow">Cara kerja</span>
-      <h2>Dari gigitan pertama sampai bakteri terhambat</h2>
-      <p class="lead">Pilih langkah di kanan atau tekan Putar otomatis untuk melihat ilustrasi prosesnya.</p>
+      <span class="eyebrow">Mechanism of action</span>
+      <h2>From the first chew to bacterial inhibition</h2>
+      <p class="lead">Select a step on the right or press Auto-play to observe a conceptual visualization of the process.</p>
     </header>
     <div class="mech">
       <div class="sim" id="simBox">
-        <canvas id="simCanvas" aria-label="Ilustrasi konsep: bakteri di sekitar gummy" role="img"></canvas>
-        <div class="sim-hud"><span class="pill">Bakteri aktif <b id="simCount">0</b></span></div>
-        <p class="sim-cap">Ilustrasi konsep, bukan hasil pengamatan mikroskop.</p>
+        <canvas id="simCanvas" aria-label="Conceptual illustration: bacteria surrounding the gummy" role="img"></canvas>
+        <div class="sim-hud"><span class="pill">Active bacteria <b id="simCount">0</b></span></div>
+        <p class="sim-cap">Conceptual illustration, not actual microscopic footage.</p>
       </div>
       <div>
         <div class="steps" id="mechSteps"></div>
         <div class="mech-actions">
-          <button class="btn btn-primary" type="button" id="mechPlay">Putar otomatis</button>
-          <button class="btn btn-ghost" type="button" id="mechReset">Ulangi</button>
+          <button class="btn btn-primary" type="button" id="mechPlay">Auto-play</button>
+          <button class="btn btn-ghost" type="button" id="mechReset">Reset</button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- HASIL -->
+<!-- RESULTS -->
 <section class="band alt" id="hasil">
   <div class="wrap">
     <header class="sec-head">
-      <span class="eyebrow">Hasil penelitian</span>
-      <h2>Angka di balik gummy ini</h2>
-      <p class="lead">Ringkasan temuan utama, lalu grafik per jenis pengujian. Ganti tab untuk melihat data lainnya.</p>
+      <span class="eyebrow">Research results</span>
+      <h2>The data behind this gummy</h2>
+      <p class="lead">A summary of key findings, followed by charts categorized by test type. Switch tabs to explore additional data.</p>
     </header>
     <div class="stats" id="stats"></div>
     <div class="panel" id="resPanel">
-      <div class="res-tabs" id="resTabs" role="tablist" aria-label="Jenis pengujian"></div>
-      <div class="chart-title"><h3 id="chartTitle"></h3><span class="tag sample-tag">Data contoh</span></div>
+      <div class="res-tabs" id="resTabs" role="tablist" aria-label="Test categories"></div>
+      <div class="chart-title"><h3 id="chartTitle"></h3><span class="tag sample-tag">Sample data</span></div>
       <div class="chart" id="chart"></div>
       <p class="chart-note" id="chartNote"></p>
     </div>
   </div>
 </section>
 
-<!-- RASA -->
+<!-- INGREDIENTS -->
 <section class="band" id="rasa">
   <div class="wrap">
     <header class="sec-head">
-      <span class="eyebrow">Tema bahan</span>
-      <h2>Satu formulasi, lima bahan</h2>
-      <p class="lead">Pilih bahan favorit dan seluruh halaman ikut berganti warna, termasuk gummy 3D di bagian atas.</p>
+      <span class="eyebrow">Ingredient themes</span>
+      <h2>One formulation, five key ingredients</h2>
+      <p class="lead">Select your preferred ingredient and the entire page shifts its color palette—including the 3D gummy above.</p>
     </header>
     <div class="flavor-grid" id="flavorGrid"></div>
   </div>
 </section>
 
-<!-- KUIS -->
+<!-- QUIZ -->
 <section class="band alt" id="kuis">
   <div class="wrap quiz-wrap">
     <header class="sec-head" style="margin-bottom:0">
-      <span class="eyebrow">Mitos atau fakta</span>
-      <h2>Uji pemahamanmu</h2>
-      <p class="lead">Lima pernyataan singkat tentang nginang, bakteri mulut, dan gummy ini.</p>
+      <span class="eyebrow">Myth or fact</span>
+      <h2>Test your knowledge</h2>
+      <p class="lead">Five brief statements about nginang, oral bacteria, and this gummy.</p>
     </header>
     <div class="panel quiz-card" id="quiz"></div>
   </div>
 </section>
 
-<!-- LINIMASA -->
+<!-- TIMELINE -->
 <section class="band" id="proses">
   <div class="wrap">
     <header class="sec-head">
-      <span class="eyebrow">Tahapan penelitian</span>
-      <h2>Bagaimana gummy ini dikembangkan</h2>
+      <span class="eyebrow">Research stages</span>
+      <h2>How this gummy was developed</h2>
     </header>
-    <div class="tl-track" id="tlTrack" role="tablist" aria-label="Tahapan penelitian">
+    <div class="tl-track" id="tlTrack" role="tablist" aria-label="Research stages">
       <div class="tl-line"><i id="tlFill"></i></div>
     </div>
     <div class="panel tl-card" id="tlCard" role="tabpanel"></div>
   </div>
 </section>
 
-<!-- TIM -->
+<!-- TEAM -->
 <section class="band alt" id="tim">
   <div class="wrap">
     <header class="sec-head">
-      <span class="eyebrow">Tim peneliti</span>
-      <h2>Orang-orang di balik penelitian</h2>
+      <span class="eyebrow">Research team</span>
+      <h2>The people behind the research</h2>
     </header>
     <div class="team" id="team"></div>
   </div>
@@ -596,8 +596,8 @@ details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
 <section class="band" id="faq">
   <div class="wrap">
     <header class="sec-head">
-      <span class="eyebrow">Pertanyaan umum</span>
-      <h2>Yang sering ditanyakan</h2>
+      <span class="eyebrow">Frequently asked questions</span>
+      <h2>Common questions</h2>
     </header>
     <div class="faq" id="faqList"></div>
   </div>
@@ -612,18 +612,18 @@ details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
         <p id="footAbout"></p>
       </div>
       <div>
-        <h3>Referensi</h3>
+        <h3>References</h3>
         <ol id="refs"></ol>
       </div>
       <div>
-        <h3>Institusi</h3>
-        <div class="copy-row"><code id="emailText"></code><button type="button" id="copyEmail" hidden>Salin</button></div>
+        <h3>Institution</h3>
+        <div class="copy-row"><code id="emailText"></code><button type="button" id="copyEmail" hidden>Copy</button></div>
         <p style="margin-top:12px" id="footInst"></p>
       </div>
     </div>
     <div class="disclaimer">
-      <p>Halaman ini memperkenalkan produk hasil penelitian. Informasinya bukan saran medis, dan produk ini bukan pengganti obat atau perawatan dari tenaga kesehatan.</p>
-      <a class="btn btn-ghost" href="#beranda" style="min-height:40px;padding:0 18px">Kembali ke atas</a>
+      <p>This page presents a research prototype. The information provided does not constitute medical advice, and this product is not a substitute for medication or professional healthcare treatment.</p>
+      <a class="btn btn-ghost" href="#beranda" style="min-height:40px;padding:0 18px">Back to top</a>
     </div>
   </div>
 </footer>
@@ -634,120 +634,120 @@ details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
 'use strict';
 
 /* =====================================================================
-   ISI KONTEN DI SINI
-   Semua teks, angka, dan data interaktif ada di objek CONTENT.
-   Teks dalam [kurung siku] dan angka contoh perlu kamu ganti.
-   Set DRAFT = false jika semua konten sudah final.
+   ENTER CONTENT HERE
+   All text, figures, and interactive data reside in the CONTENT object.
+   Text in [brackets] and sample numbers should be replaced.
+   Set DRAFT = false once all content is finalized.
    ===================================================================== */
 const DRAFT = false;
 
 const PH=[3.67,4.17,4.63,5.01,4.73,4.17,4.89,5.24,5.04,5.31,5.53,6.50];
-const OR=[['Aroma',4.05,3.45,4.35],['Rasa',3.15,3.15,3.80],['Kenyamanan',3.85,3.10,3.90]];
+const OR=[['Aroma',4.05,3.45,4.35],['Taste',3.15,3.15,3.80],['Mouthfeel',3.85,3.10,3.90]];
 const CONTENT = {
   brand:'Nginang 2.0',
   flavors:[
-    {name:'Daun sirih',hex:'#8CC63F',note:'Piper betle: flavonoid, tanin, dan minyak atsiri sebagai antibakteri utama.'},
-    {name:'Serai',hex:'#F5CB2E',note:'Sitral, sitronelol, dan geraniol yang menguatkan daya hambat.'},
-    {name:'Xylitol & sorbitol',hex:'#FF7FA2',note:'Pengganti gula: 20% xylitol dan 15% sorbitol.'},
-    {name:'Gambir',hex:'#B5531F',note:'Tanin 88,22% dan katekin, pendamping sirih dalam tradisi nginang.'},
-    {name:'Vitamin C',hex:'#FF8A1F',note:'Kalsium askorbat 1%, lebih ramah lambung daripada asam askorbat.'}
+    {name:'Betel leaf',hex:'#8CC63F',note:'Piper betle: flavonoids, tannins, and essential oils serving as the primary antibacterial agent.'},
+    {name:'Lemongrass',hex:'#F5CB2E',note:'Citral, citronellol, and geraniol that reinforce antibacterial inhibition.'},
+    {name:'Xylitol & sorbitol',hex:'#FF7FA2',note:'Sugar substitutes: 20% xylitol and 15% sorbitol.'},
+    {name:'Gambier',hex:'#B5531F',note:'88.22% tannins and catechins, the traditional companion to betel leaf in nginang.'},
+    {name:'Vitamin C',hex:'#FF8A1F',note:'1% calcium ascorbate, gentler on the stomach than ascorbic acid.'}
   ],
-  marquee:['Daun sirih','Gambir','Serai','Nanoemulsi','Xylitol','Sorbitol','Vitamin C','Anti S. aureus'],
+  marquee:['Betel leaf','Gambier','Lemongrass','Nanoemulsion','Xylitol','Sorbitol','Vitamin C','Anti S. aureus'],
   benefits:[
-    {key:'antibakteri',icon:'shield',f:0,title:'Antibakteri',short:'Menghambat Staphylococcus aureus',
-     body:'Ekstrak sirih, gambir, dan serai dalam nanoemulsi mengandung tanin, flavonoid, dan terpenoid yang merusak membran atau dinding sel bakteri.',
-     points:['Bahan aktif: Piper betle, Uncaria gambir, Cymbopogon citratus','Bakteri uji: S. aureus, penghuni rongga mulut','Metode: difusi silinder, 37 °C selama 24 jam, kontrol klindamisin'],
-     metric:{value:'8,23 mm',label:'zona hambat F12 (kategori sedang)'}},
-    {key:'gula',icon:'cube',f:2,title:'Rendah gula',short:'Manis tanpa sukrosa',
-     body:'Sukrosa diganti xylitol dan sorbitol. Xylitol tidak bisa difermentasi bakteri mulut dan menekan Streptococcus mutans penyebab karies.',
-     points:['Xylitol 20%: ± 33% lebih sedikit kalori dari gula meja','Sorbitol 15%: manis ± 60% sukrosa, sepertiga kalorinya','Gelatin bloom 200 menutupi rasa pahit dan sepat'],
-     metric:{value:'35%',label:'pemanis pengganti dalam adonan'}},
-    {key:'rasa',icon:'smile',f:4,title:'Rasa dan kenyamanan',short:'Diuji oleh 30 panelis',
-     body:'Nanoemulsi membantu meredam aroma tajam dan rasa pahit ekstrak. F12 paling disukai dibanding F1 dan F5 pada aroma, rasa, dan kenyamanan.',
-     points:['Aroma 4,35 · rasa 3,80 · kenyamanan 3,90 (skala 1–5)','Panelis: siswa, guru, dan orang tua','Semua panelis menandatangani persetujuan (informed consent)'],
-     metric:{value:'30',label:'panelis uji organoleptik'}},
-    {key:'aman',icon:'leaf',f:1,title:'Aman untuk mulut',short:'pH sesuai saliva',
-     body:'Sediaan oral ideal mendekati pH saliva (5–7). F12 memiliki pH tertinggi dari 12 formulasi, dan vitamin C-nya berupa kalsium askorbat yang lebih ramah.',
-     points:['pH F12 = 6,50 (rentang saliva 5–7)','Vitamin C 1% sebagai antioksidan','Tanin, flavonoid, dan terpenoid tetap terjaga'],
-     metric:{value:'6,50',label:'pH formulasi F12'}},
-    {key:'untuk',icon:'users',f:3,title:'Menjaga warisan nginang',short:'Tradisi yang lebih praktis',
-     body:'Nginang sirih berpotensi menjaga kesehatan gigi tetapi makin ditinggalkan generasi muda. Gummy menawarkan cara yang lebih praktis dan higienis.',
-     points:['56,9% penduduk usia ≥3 tahun bermasalah gigi','Hanya 11,2% (± 3 juta orang) yang berobat','Dosis konsumsi harian belum ditetapkan dalam penelitian ini'],
-     metric:{value:'56,9%',label:'penduduk bermasalah gigi'}}
+    {key:'antibakteri',icon:'shield',f:0,title:'Antibacterial',short:'Inhibits Staphylococcus aureus',
+     body:'Betel leaf, gambier, and lemongrass extracts in nanoemulsion contain tannins, flavonoids, and terpenoids that disrupt bacterial cell walls or membranes.',
+     points:['Active ingredients: Piper betle, Uncaria gambir, Cymbopogon citratus','Test bacterium: S. aureus, a common inhabitant of the oral cavity','Method: cylinder diffusion, 37 °C for 24 hours, clindamycin positive control'],
+     metric:{value:'8.23 mm',label:'F12 inhibition zone (moderate category)'}},
+    {key:'gula',icon:'cube',f:2,title:'Low sugar',short:'Sweetness without sucrose',
+     body:'Sucrose is replaced with xylitol and sorbitol. Xylitol cannot be fermented by oral bacteria and helps suppress cavity-causing Streptococcus mutans.',
+     points:['20% Xylitol: approx. 33% fewer calories than table sugar','15% Sorbitol: approx. 60% as sweet as sucrose with one-third of the calories','200-bloom gelatin masks bitterness and astringency'],
+     metric:{value:'35%',label:'sugar substitutes in the formulation'}},
+    {key:'rasa',icon:'smile',f:4,title:'Taste & mouthfeel',short:'Evaluated by 30 panelists',
+     body:'Nanoemulsion helps subdue the pungent aroma and bitter taste of herbal extracts. F12 outscored F1 and F5 in aroma, taste, and overall comfort.',
+     points:['Aroma 4.35 · taste 3.80 · mouthfeel 3.90 (1–5 scale)','Panelists: students, teachers, and parents','All panelists signed informed consent forms'],
+     metric:{value:'30',label:'organoleptic test panelists'}},
+    {key:'aman',icon:'leaf',f:1,title:'Oral-safe',short:'Saliva-compatible pH',
+     body:'Ideal oral formulations closely match salivary pH (5–7). F12 achieved the highest pH among all 12 formulations, buffered with stomach-friendly calcium ascorbate.',
+     points:['F12 pH = 6.50 (salivary range: 5–7)','1% Vitamin C as an antioxidant','Tannins, flavonoids, and terpenoids remain preserved'],
+     metric:{value:'6.50',label:'pH of formulation F12'}},
+    {key:'untuk',icon:'users',f:3,title:'Preserving nginang heritage',short:'A more practical tradition',
+     body:'Betel quid chewing (nginang) holds potential for oral health but is fading among younger generations. A gummy offers a more practical and hygienic alternative.',
+     points:['56.9% of the population aged ≥3 years experience dental issues','Only 11.2% (~3 million people) seek dental treatment','Daily consumption dosage was not established in this study'],
+     metric:{value:'56.9%',label:'population with dental issues'}}
   ],
   sugar:{conventionalPerPiece:4,lowPerPiece:2.1,dailyReference:200,cubeGrams:20,
-    referenceNote:'Acuan 200 kcal setara 50 g gula, batas anjuran gula harian (Permenkes No. 30 Tahun 2013).',
-    note:'Sukrosa ≈ 4 kcal/g (nilai umum). Faktor 2,1 kcal/g dihitung dari klaim paper (xylitol ± 33% lebih rendah, sorbitol ± sepertiga kalori) pada rasio 20 : 15. Ini estimasi, bukan hasil uji kalori produk.'},
+    referenceNote:'The 200 kcal benchmark equals 50 g of sugar, the recommended daily sugar limit (Indonesian MoH Regulation No. 30 of 2013).',
+    note:'Sucrose ≈ 4 kcal/g (standard value). The 2.1 kcal/g factor is calculated from study figures (xylitol ~33% lower, sorbitol ~one-third the calories) at a 20:15 ratio. This is an estimate, not a laboratory bomb-calorimetry measurement.'},
   mechanism:[
-    {title:'Gummy dikunyah',text:'Gummy melepaskan nanoemulsi ekstrak sirih, gambir, dan serai ke rongga mulut.'},
-    {title:'Tetesan nano menyebar',text:'Ukuran nano memperluas permukaan kontak dengan bakteri dan biofilm sehingga senyawa aktif lebih mudah menembus.'},
-    {title:'Bakteri terhambat',text:'Tanin, flavonoid, dan terpenoid merusak membran atau dinding sel S. aureus. Zona hambat F12: 8,23 mm.'}
+    {title:'The gummy is chewed',text:'Chewing releases the nanoemulsion of betel leaf, gambier, and lemongrass extracts into the oral cavity.'},
+    {title:'Nanodroplets disperse',text:'Nanoscale droplets expand the contact surface area with bacteria and biofilms, enabling active compounds to penetrate more effectively.'},
+    {title:'Bacteria are inhibited',text:'Tannins, flavonoids, and terpenoids disrupt the cell wall or membrane of S. aureus. F12 inhibition zone: 8.23 mm.'}
   ],
   stats:[
-    {value:56.9,dec:1,suffix:'%',label:'Penduduk usia ≥3 tahun bermasalah gigi',f:3},
-    {value:8.23,dec:2,suffix:' mm',label:'Zona hambat F12 terhadap S. aureus',f:0},
-    {value:6.5,dec:2,suffix:'',label:'pH F12, sesuai rentang saliva 5–7',f:1},
-    {value:0.589,dec:3,suffix:'',label:'Skor De Garmo F12, tertinggi',f:2}
+    {value:56.9,dec:1,suffix:'%',label:'Population aged ≥3 years experiencing dental issues',f:3},
+    {value:8.23,dec:2,suffix:' mm',label:'F12 inhibition zone against S. aureus',f:0},
+    {value:6.5,dec:2,suffix:'',label:'F12 pH, within the normal salivary range of 5–7',f:1},
+    {value:0.589,dec:3,suffix:'',label:'Highest De Garmo effectiveness score (F12)',f:2}
   ],
   results:[
-    {tab:'Uji pH',title:'pH tiap formulasi (F1–F12)',unit:'',f:1,
-     note:'Rentang pH saliva normal 5–7. F12 (6,50) tertinggi dan berbeda nyata dari formulasi lain (p < 0,01).',
+    {tab:'pH Test',title:'pH across formulations (F1–F12)',unit:'',f:1,
+     note:'Normal salivary pH ranges from 5 to 7. F12 (6.50) recorded the highest pH and differed significantly from other formulations (p < 0.01).',
      rows:PH.map((v,i)=>({label:'F'+(i+1),value:v,d:2,hl:i===11}))},
-    {tab:'Daya hambat',title:'Zona hambat terhadap S. aureus',unit:'mm',f:0,
-     note:'Kategori: ≤5 mm lemah, 5–10 sedang, 10–20 kuat, ≥20 sangat kuat. Seluruh 12 formulasi berkategori sedang; klindamisin sangat kuat.',
-     rows:[{label:'Batas kategori sedang',value:5,d:0},{label:'Batas kategori kuat',value:10,d:0},{label:'Batas sangat kuat',value:20,d:0},{label:'Nginang 2.0 (F12)',value:8.23,d:2,hl:true},{label:'Klindamisin (kontrol +)',value:37.11,d:2}]},
-    {tab:'Skor De Garmo',title:'Indeks efektivitas De Garmo',unit:'',f:2,
-     note:'Bobot: antibakteri 0,3 · pH 0,3 · organoleptik 0,3 · fitokimia 0,1. F5 unggul di daya hambat, tetapi kalah di pH dan kenyamanan.',
+    {tab:'Inhibition Zone',title:'Inhibition zone against S. aureus',unit:'mm',f:0,
+     note:'Categories: ≤5 mm weak, 5–10 moderate, 10–20 strong, ≥20 very strong. All 12 formulations fell into the moderate category; clindamycin was very strong.',
+     rows:[{label:'Moderate threshold',value:5,d:0},{label:'Strong threshold',value:10,d:0},{label:'Very strong threshold',value:20,d:0},{label:'Nginang 2.0 (F12)',value:8.23,d:2,hl:true},{label:'Clindamycin (+ control)',value:37.11,d:2}]},
+    {tab:'De Garmo Score',title:'De Garmo effectiveness index',unit:'',f:2,
+     note:'Weights: antibacterial 0.3 · pH 0.3 · organoleptic 0.3 · phytochemical 0.1. F5 led in inhibition zone, but scored lower in pH and mouthfeel.',
      rows:[{label:'F1',value:0.261,d:3},{label:'F5',value:0.579,d:3},{label:'F12',value:0.589,d:3,hl:true}]},
-    {tab:'Uji kesukaan',title:'Skor panelis (skala 1–5)',unit:'',f:4,
-     note:'30 panelis menilai tiga formulasi terbaik hasil penyaringan SAW: F1, F5, dan F12.',
+    {tab:'Hedonic Test',title:'Panelist scores (1–5 scale)',unit:'',f:4,
+     note:'30 panelists evaluated the top three formulations selected via SAW screening: F1, F5, and F12.',
      rows:[].concat.apply([],OR.map(o=>[{label:o[0]+' · F1',value:o[1],d:2},{label:o[0]+' · F5',value:o[2],d:2},{label:o[0]+' · F12',value:o[3],d:2,hl:true}]))}
   ],
   quiz:[
-    {q:'Xylitol bisa difermentasi bakteri mulut menjadi asam.',a:false,why:'Xylitol tidak dapat difermentasi bakteri mulut, jadi ramah gigi dan membantu menekan Streptococcus mutans.'},
-    {q:'Semua formulasi gummy ini mengandung tanin, flavonoid, dan terpenoid.',a:true,why:'Ketiganya ditemukan pada seluruh 12 formulasi, artinya proses nanoemulsi tidak menghilangkan senyawa aktif.'},
-    {q:'Daya hambat gummy F12 setara antibiotik klindamisin.',a:false,why:'F12 menghasilkan 8,23 mm (sedang), sedangkan klindamisin 37,11 mm (sangat kuat).'},
-    {q:'pH gummy F12 berada dalam rentang pH saliva normal.',a:true,why:'pH 6,50 berada di rentang 5–7 sehingga aman bagi mukosa mulut.'},
-    {q:'Gummy ini menggantikan sikat gigi.',a:false,why:'Gummy ini dirancang sebagai langkah pencegahan tambahan, bukan pengganti menyikat gigi atau perawatan dokter gigi.'}
+    {q:'Xylitol can be fermented by oral bacteria into acid.',a:false,why:'Xylitol cannot be fermented by oral bacteria, making it tooth-friendly and helpful in suppressing Streptococcus mutans.'},
+    {q:'All formulations of this gummy contain tannins, flavonoids, and terpenoids.',a:true,why:'All three phytochemical groups were detected across all 12 formulations, confirming that nanoemulsification preserves the active compounds.'},
+    {q:'The antibacterial inhibition of gummy F12 is equivalent to the antibiotic clindamycin.',a:false,why:'F12 produced an 8.23 mm zone (moderate), whereas clindamycin produced 37.11 mm (very strong).'},
+    {q:'The pH of gummy F12 falls within the normal salivary pH range.',a:true,why:'A pH of 6.50 sits comfortably within the 5–7 salivary range, making it safe for the oral mucosa.'},
+    {q:'This gummy replaces regular toothbrushing.',a:false,why:'This gummy is designed as a supplementary preventive measure, not a replacement for brushing or professional dental care.'}
   ],
   timeline:[
-    {title:'Ekstraksi',period:'Tahap 1 · penelitian Apr–Nov 2026',text:'Daun sirih dan serai dihidrodistilasi dengan alat Clevenger (50 g daun, 250 mL air). Gambir dimaserasi dalam etanol 70% selama 3 hari, lalu dipekatkan.'},
-    {title:'Nanoemulsi',period:'Tahap 2',text:'Fase minyak (sirih + serai) dicampur Tween 80 dan gliserin, ditambah fase air berisi gambir, lalu diultrasonikasi 30 menit. Dibuat 12 formulasi (F1–F12).'},
-    {title:'Uji laboratorium',period:'Tahap 3 · kolaborasi UBAYA',text:'Uji fitokimia, pH, dan daya hambat S. aureus (metode silinder, 37 °C, 24 jam) dengan tiga ulangan, dianalisis ANOVA dan DMRT.'},
-    {title:'Uji sensori dan evaluasi',period:'Tahap 4',text:'Tiga formulasi terbaik (F1, F5, F12) dinilai 30 panelis, lalu dipilih dengan indeks De Garmo. F12 menang dengan skor 0,589.'}
+    {title:'Extraction',period:'Stage 1 · Research Apr–Nov 2026',text:'Betel leaves and lemongrass were hydrodistilled using a Clevenger apparatus (50 g leaves, 250 mL water). Gambier was macerated in 70% ethanol for 3 days and concentrated.'},
+    {title:'Nanoemulsion',period:'Stage 2',text:'The oil phase (betel leaf + lemongrass) was blended with Tween 80 and glycerin, combined with the aqueous gambier phase, and ultrasonicated for 30 minutes to produce 12 formulations (F1–F12).'},
+    {title:'Laboratory Testing',period:'Stage 3 · UBAYA Collaboration',text:'Phytochemical screening, pH testing, and S. aureus inhibition assays (cylinder diffusion, 37 °C, 24 hours) were conducted in triplicate and analyzed via ANOVA and DMRT.'},
+    {title:'Sensory & Evaluation',period:'Stage 4',text:'The top three formulations (F1, F5, F12) were evaluated by 30 panelists and ranked using the De Garmo index. F12 placed first with a score of 0.589.'}
   ],
   team:[
-    {name:'Alvaro Gavriell Soputan',role:'Peneliti',org:'Petra Four Christian Junior High School'},
-    {name:'Jizzy Chloe Olivandrea',role:'Peneliti',org:'Petra Four Christian Junior High School'},
-    {name:'Adeline Gricella Setiawan',role:'Peneliti',org:'Petra Four Christian Junior High School'},
-    {name:'Carisa Andreya Yohannes',role:'Peneliti',org:'Petra Four Christian Junior High School'},
-    {name:'Chatarina Hedwig Hasimdjaja',role:'Peneliti',org:'Petra Four Christian Junior High School'},
-    {name:'Adele Gricella Setiawan',role:'Peneliti',org:'Petra Four Christian Junior High School'}
+    {name:'Alvaro Gavriell Soputan',role:'Researcher',org:'Petra Four Christian Junior High School'},
+    {name:'Jizzy Chloe Olivandrea',role:'Researcher',org:'Petra Four Christian Junior High School'},
+    {name:'Adeline Gricella Setiawan',role:'Researcher',org:'Petra Four Christian Junior High School'},
+    {name:'Carisa Andreya Yohannes',role:'Researcher',org:'Petra Four Christian Junior High School'},
+    {name:'Chatarina Hedwig Hasimdjaja',role:'Researcher',org:'Petra Four Christian Junior High School'},
+    {name:'Adele Gricella Setiawan',role:'Researcher',org:'Petra Four Christian Junior High School'}
   ],
   faq:[
-    {q:'Apakah gummy ini menggantikan sikat gigi?',a:'Tidak. Gummy ini langkah pencegahan tambahan, bukan pengganti menyikat gigi atau pemeriksaan dokter gigi.'},
-    {q:'Kenapa daya hambatnya hanya kategori sedang?',a:'F12 menghasilkan 8,23 mm (kategori sedang, 5–10 mm), sekitar 22% dari klindamisin (37,11 mm). Nilai unggulnya ada pada keseimbangan: pH aman dan rasa paling disukai.'},
-    {q:'Kenapa memakai nanoemulsi?',a:'Nanoemulsi membuat ekstrak lebih stabil dan homogen serta memperluas permukaan kontak dengan bakteri.'},
-    {q:'Berapa gummy yang boleh dikonsumsi per hari?',a:'Belum ditetapkan. Penelitian ini belum menguji dosis konsumsi.'},
-    {q:'Apakah aman untuk anak-anak?',a:'Paper ini belum menguji keamanan pada anak. Xylitol umum dipakai pada permen gummy, tetapi keamanan produk ini perlu diuji lebih lanjut.'},
-    {q:'Apakah produk ini sudah dijual?',a:'Belum. Paper menyebut F12 sebagai kandidat untuk pengembangan lebih lanjut.'}
+    {q:'Does this gummy replace brushing teeth?',a:'No. This gummy is a supplementary preventive step, not a substitute for brushing your teeth or visiting a dentist.'},
+    {q:'Why is its antibacterial inhibition categorized as moderate?',a:'F12 produced an 8.23 mm inhibition zone (moderate category, 5–10 mm), roughly 22% of clindamycin (37.11 mm). Its key advantage lies in balance: a safe pH and the highest sensory acceptance.'},
+    {q:'Why use a nanoemulsion?',a:'Nanoemulsification improves extract stability and homogeneity while expanding the surface area in contact with bacteria.'},
+    {q:'How many gummies can be consumed per day?',a:'A daily dosage has not yet been established. Consumption dosing was outside the scope of this initial study.'},
+    {q:'Is it safe for children?',a:'This paper has not yet evaluated pediatric safety. While xylitol is widely used in gummy confections, product-specific safety testing is still required.'},
+    {q:'Is this product commercially available?',a:'Not yet. The study identifies F12 as a promising candidate for further development.'}
   ],
-  about:'Penelitian gummy antibakteri rendah gula berbasis nanoemulsi sirih, gambir, dan serai oleh siswa Petra Four Christian Junior High School, Surabaya, 2026.',
-  institution:'Petra Four Christian Junior High School, Surabaya. Uji laboratorium bekerja sama dengan Universitas Surabaya (UBAYA).',
+  about:'Research on a low-sugar antibacterial gummy formulated with betel leaf, gambier, and lemongrass nanoemulsion by students of Petra Four Christian Junior High School, Surabaya, 2026.',
+  institution:'Petra Four Christian Junior High School, Surabaya. Laboratory testing conducted in collaboration with the University of Surabaya (UBAYA).',
   email:'Petra Four Christian Junior High School',
   references:[
-    'Kemenkes RI (2023). Laporan Tematik Survei Kesehatan Indonesia: Potret Indonesia Sehat.',
-    'Anindita dkk. (2024). Bioprospecting test of Piper betle leaf essential oil against S. aureus. Biosfer 9, 163–171.',
-    'Siamy, R. F. (2019). Formulasi spray nanoemulsi minyak atsiri daun sirih hijau. Skripsi UGM.',
-    'Rahman, H. (2013). Bioaktivitas minyak atsiri sereh terhadap E. coli dan S. aureus.',
+    'Indonesian Ministry of Health (2023). Thematic Report of the Indonesian Health Survey: Portrait of a Healthy Indonesia.',
+    'Anindita et al. (2024). Bioprospecting test of Piper betle leaf essential oil against S. aureus. Biosfer 9, 163–171.',
+    'Siamy, R. F. (2019). Nanoemulsion spray formulation of green betel leaf essential oil. Undergraduate Thesis, UGM.',
+    'Rahman, H. (2013). Bioactivity of lemongrass essential oil against E. coli and S. aureus.',
     'Ediningsih & Rahayuningsih (2019). Extraction, isolation, characterisation of catechin gambir. Al-Kimia 7.',
-    'Lee dkk. (2018). Alleviation of ascorbic acid-induced gastric high acidity by calcium ascorbate. Korean J Physiol Pharmacol 22, 35–42.',
-    'Liu dkk. (2019). Food-grade nanoemulsions. Molecules 24, 1–37.'
+    'Lee et al. (2018). Alleviation of ascorbic acid-induced gastric high acidity by calcium ascorbate. Korean J Physiol Pharmacol 22, 35–42.',
+    'Liu et al. (2019). Food-grade nanoemulsions. Molecules 24, 1–37.'
   ]
 };
 
-/* Titik manfaat pada gummy 3D (jangan diubah kecuali menambah manfaat baru).
-   p = posisi, n = arah permukaan, yaw = sudut putar agar titik menghadap layar. */
+/* Benefit markers on the 3D gummy (do not modify unless adding a new benefit).
+   p = position, n = surface normal, yaw = rotation angle so the marker faces the screen. */
 const HOTSPOTS = [
   {p:[0.52,0.72,0.63],  n:[0.6,-0.1,0.8], yaw:-0.45},
   {p:[0,-0.4,0.84],     n:[0,0,1],        yaw:0},
@@ -765,12 +765,12 @@ const ICONS = {
 };
 const icon = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k]+'</svg>';
 
-/* ---------- util ---------- */
+/* ---------- utilities ---------- */
 const $ = (s,r) => (r||document).querySelector(s);
 const $$ = (s,r) => Array.from((r||document).querySelectorAll(s));
 const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt = (n,d) => Number(n).toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d===undefined?1:d});
+const fmt = (n,d) => Number(n).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d===undefined?1:d});
 const body = document.body;
 if(DRAFT) body.classList.add('is-draft'); else { const d=$('#draft'); if(d) d.hidden=true; }
 
@@ -778,7 +778,7 @@ let flavor = 0;
 let heroBear = null, exBear = null, sim = null;
 
 /* =====================================================================
-   GUMMY BEAR 3D (Three.js)
+   3D GUMMY BEAR (Three.js)
    ===================================================================== */
 function createBear(stage, opts){
   opts = opts || {};
@@ -799,7 +799,7 @@ function createBear(stage, opts){
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(32,1,0.1,60);
 
-  /* lingkungan pantulan: softbox putih dan sedikit warna agar kilau terlihat seperti permen */
+  /* reflection environment: white softboxes and subtle tints for candy-like gloss */
   const envScene = new T.Scene();
   envScene.add(new T.Mesh(new T.BoxGeometry(30,30,30), new T.MeshBasicMaterial({color:0x6a64a8, side:T.BackSide})));
   const panel = (w,h,pos,k,col) => {
@@ -818,7 +818,7 @@ function createBear(stage, opts){
   const fill = new T.DirectionalLight(0xbfd0ff,0.45); fill.position.set(-5,1,3); scene.add(fill);
   scene.add(new T.AmbientLight(0xffffff,0.3));
 
-  /* bahan */
+  /* materials */
   const cur = new T.Color(opts.color||'#FF7FA2'), tgt = cur.clone(), tmp = new T.Color();
   const bodyMat = new T.MeshPhysicalMaterial({
     color:cur.clone(), roughness:0.24, metalness:0, clearcoat:1, clearcoatRoughness:0.06,
@@ -832,7 +832,7 @@ function createBear(stage, opts){
     featMat.color.copy(cur).multiplyScalar(0.2);
   }
 
-  /* susunan: pivot (putar, melayang) > squash (penyet, berpusat di kaki) > bear */
+  /* hierarchy: pivot (rotate, float) > squash (squish, anchored at feet) > bear */
   const pivot = new T.Group(); scene.add(pivot);
   const squash = new T.Group(); squash.position.y = -1.8; pivot.add(squash);
   const bear = new T.Group(); bear.position.y = 1.8; squash.add(bear);
@@ -844,25 +844,25 @@ function createBear(stage, opts){
     if(rot) m.rotation.set(rot[0],rot[1],rot[2]);
     bear.add(m); return m;
   }
-  ell(0.95,1.08,0.84, 0,-0.5,0, bodyMat);                 // badan
-  ell(0.82,0.74,0.76, 0,0.78,0.04, bodyMat);              // kepala
-  ell(0.27,0.27,0.2, -0.62,1.38,0, bodyMat);              // telinga
+  ell(0.95,1.08,0.84, 0,-0.5,0, bodyMat);                 // torso
+  ell(0.82,0.74,0.76, 0,0.78,0.04, bodyMat);              // head
+  ell(0.27,0.27,0.2, -0.62,1.38,0, bodyMat);              // ears
   ell(0.27,0.27,0.2,  0.62,1.38,0, bodyMat);
-  ell(0.33,0.26,0.24, 0,0.62,0.66, bodyMat);              // moncong
-  ell(0.3,0.62,0.3, -0.98,-0.2,0.18, bodyMat,[0,0,-0.55]); // lengan
+  ell(0.33,0.26,0.24, 0,0.62,0.66, bodyMat);              // snout
+  ell(0.3,0.62,0.3, -0.98,-0.2,0.18, bodyMat,[0,0,-0.55]); // arms
   ell(0.3,0.62,0.3,  0.98,-0.2,0.18, bodyMat,[0,0,0.55]);
-  ell(0.42,0.36,0.55, -0.55,-1.45,0.28, bodyMat,[0,0.25,0]); // kaki
+  ell(0.42,0.36,0.55, -0.55,-1.45,0.28, bodyMat,[0,0.25,0]); // legs
   ell(0.42,0.36,0.55,  0.55,-1.45,0.28, bodyMat,[0,-0.25,0]);
-  ell(0.075,0.09,0.06, -0.3,0.95,0.7, featMat);           // mata
+  ell(0.075,0.09,0.06, -0.3,0.95,0.7, featMat);           // eyes
   ell(0.075,0.09,0.06,  0.3,0.95,0.7, featMat);
-  ell(0.12,0.085,0.08, 0,0.72,0.86, featMat);             // hidung
+  ell(0.12,0.085,0.08, 0,0.72,0.86, featMat);             // nose
   const mouth = new T.Mesh(new T.TorusGeometry(0.11,0.016,10,28,Math.PI), featMat);
   mouth.rotation.z = Math.PI; mouth.position.set(0,0.57,0.89); bear.add(mouth);
 
-  /* interaksi */
+  /* interaction */
   let rotY = opts.startYaw||-0.35, vel = 0, target = null, dragging = false, lastX = 0, moved = 0;
   let tiltT = 0, idleUntil = 0;
-  let jx = 0, jv = 0; // pegas penyet
+  let jx = 0, jv = 0; // squish spring
   function poke(){ jv = -6.5; }
 
   canvas.addEventListener('pointerdown', e => {
@@ -887,7 +887,7 @@ function createBear(stage, opts){
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('pointerleave', () => { if(!dragging) tiltT = 0; });
 
-  /* titik manfaat */
+  /* benefit hotspots */
   const v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3();
   function updateHotspots(w,h){
     if(!opts.hotspots) return;
@@ -978,7 +978,7 @@ function createBear(stage, opts){
 }
 
 /* =====================================================================
-   SIMULASI BAKTERI (canvas 2D, ilustrasi konsep)
+   BACTERIA SIMULATION (2D canvas, conceptual illustration)
    ===================================================================== */
 function createSim(canvas, countEl){
   const ctx = canvas.getContext('2d');
@@ -1077,9 +1077,9 @@ function createSim(canvas, countEl){
 }
 
 /* =====================================================================
-   RENDER KONTEN
+   RENDER CONTENT
    ===================================================================== */
-/* swatch rasa */
+/* ingredient swatches */
 const swatchBox = $('#swatches');
 swatchBox.innerHTML = CONTENT.flavors.map((f,i)=>'<button class="swatch" type="button" role="radio" aria-checked="false" aria-label="'+f.name+'" data-f="'+i+'" data-i="'+i+'"></button>').join('');
 swatchBox.addEventListener('click',e=>{ const b=e.target.closest('.swatch'); if(b) setFlavor(+b.dataset.i,true); });
@@ -1097,15 +1097,15 @@ swatchBox.addEventListener('keydown',e=>{
   $('#marquee').innerHTML = g+g;
 })();
 
-/* kartu rasa */
+/* ingredient cards */
 $('#flavorGrid').innerHTML = CONTENT.flavors.map((f,i)=>
   '<button class="flavor-card" type="button" data-f="'+i+'" data-i="'+i+'" aria-pressed="false">'+
     '<div class="flavor-art"><svg viewBox="0 0 130 150" aria-hidden="true"><use href="#bear"/></svg></div>'+
-    '<h3>'+f.name+'</h3><p>'+f.note+'</p><span class="flavor-state">Pilih bahan</span></button>').join('');
+    '<h3>'+f.name+'</h3><p>'+f.note+'</p><span class="flavor-state">Select ingredient</span></button>').join('');
 $('#flavorGrid').addEventListener('click',e=>{
   const c = e.target.closest('.flavor-card'); if(!c) return;
   setFlavor(+c.dataset.i,true);
-  showToast('Tema '+CONTENT.flavors[flavor].name+' dipilih');
+  showToast(CONTENT.flavors[flavor].name+' theme selected');
 });
 
 function setFlavor(i,poke){
@@ -1113,12 +1113,12 @@ function setFlavor(i,poke){
   body.dataset.f = i;
   $('#flavorName').textContent = CONTENT.flavors[i].name;
   $$('.swatch').forEach((b,k)=>{ b.setAttribute('aria-checked',k===i); b.tabIndex = k===i?0:-1; });
-  $$('.flavor-card').forEach((c,k)=>{ c.setAttribute('aria-pressed',k===i); $('.flavor-state',c).textContent = k===i?'Bahan terpilih':'Pilih bahan'; });
+  $$('.flavor-card').forEach((c,k)=>{ c.setAttribute('aria-pressed',k===i); $('.flavor-state',c).textContent = k===i?'Selected ingredient':'Select ingredient'; });
   if(heroBear){ heroBear.setColor(CONTENT.flavors[i].hex); if(poke) heroBear.poke(); }
   if(sim) sim.refresh();
 }
 
-/* penjelajah manfaat */
+/* benefits explorer */
 const exTabs = $('#exTabs'), exCard = $('#exCard'), exHot = $('#exHotspots');
 exTabs.innerHTML = CONTENT.benefits.map((b,i)=>
   '<button class="tab" type="button" role="tab" data-f="'+b.f+'" data-i="'+i+'" aria-selected="false" aria-controls="exCard"><span class="dot"></span>'+b.title+'</button>').join('');
@@ -1151,7 +1151,7 @@ exHot.addEventListener('click',e=>{ const h=e.target.closest('.hs'); if(h) rende
 $('#exPrev').addEventListener('click',()=>renderEx((bi+CONTENT.benefits.length-1)%CONTENT.benefits.length));
 $('#exNext').addEventListener('click',()=>renderEx((bi+1)%CONTENT.benefits.length));
 
-/* kalkulator gula */
+/* sugar calculator */
 const S = CONTENT.sugar;
 const piecesEl = $('#pieces');
 function cubesHTML(g){
@@ -1172,14 +1172,14 @@ function renderSugar(){
   $('#barLow').style.setProperty('--w',clamp(low/S.dailyReference*100,0,100)+'%');
   $('#cubesConv').innerHTML = cubesHTML(conv);
   $('#cubesLow').innerHTML = cubesHTML(low);
-  $('#sgResult').textContent = 'Dengan '+n+' g pemanis per hari, kalori turun sekitar '+fmt(diff,0)+' kcal ('+pct+'% lebih rendah).';
+  $('#sgResult').textContent = 'With '+n+' g of sweetener per day, calorie intake drops by approximately '+fmt(diff,0)+' kcal ('+pct+'% lower).';
 }
-$('#sgRefText').textContent = 'Acuan '+S.dailyReference+' kcal (≈ 50 g gula)';
-$('#cubeKey').textContent = '1 kubus = '+S.cubeGrams+' kcal.';
+$('#sgRefText').textContent = 'Benchmark '+S.dailyReference+' kcal (≈ 50 g sugar)';
+$('#cubeKey').textContent = '1 cube = '+S.cubeGrams+' kcal.';
 $('#sgNote').textContent = S.referenceNote+' '+S.note;
 piecesEl.addEventListener('input',renderSugar);
 
-/* cara kerja */
+/* mechanism */
 const mechBox = $('#mechSteps');
 mechBox.innerHTML = CONTENT.mechanism.map((m,i)=>
   '<button class="step" type="button" data-i="'+i+'" aria-current="'+(i===0)+'"><span class="step-n">'+(i+1)+'</span><span><h3>'+m.title+'</h3><p>'+m.text+'</p></span></button>').join('');
@@ -1197,9 +1197,9 @@ $('#mechPlay').addEventListener('click',()=>{
   mechTimers.push(setTimeout(()=>setPhase(2),4200));
 });
 
-/* statistik */
+/* stats */
 $('#stats').innerHTML = CONTENT.stats.map((s,i)=>
-  '<div class="stat" data-f="'+s.f+'"><div class="stat-num" data-i="'+i+'">'+fmt(s.value,s.dec||0)+s.suffix+'</div><div class="stat-label">'+s.label+'</div><span class="tag sample-tag" style="justify-self:start">Contoh</span></div>').join('');
+  '<div class="stat" data-f="'+s.f+'"><div class="stat-num" data-i="'+i+'">'+fmt(s.value,s.dec||0)+s.suffix+'</div><div class="stat-label">'+s.label+'</div><span class="tag sample-tag" style="justify-self:start">Sample</span></div>').join('');
 function countUp(el){
   const s = CONTENT.stats[+el.dataset.i], d = s.dec||0;
   if(reduceMotion) return;
@@ -1215,7 +1215,7 @@ if('IntersectionObserver' in window){
   $$('.stat-num').forEach(n=>io.observe(n));
 }
 
-/* grafik hasil */
+/* results chart */
 const resTabs = $('#resTabs');
 resTabs.innerHTML = CONTENT.results.map((r,i)=>
   '<button class="tab" type="button" role="tab" data-f="'+r.f+'" data-i="'+i+'" aria-selected="false"><span class="dot"></span>'+r.tab+'</button>').join('');
@@ -1258,16 +1258,16 @@ resTabs.addEventListener('keydown',e=>{
   $$('.tab',resTabs)[ri].focus();
 });
 
-/* kuis */
+/* quiz */
 const quizBox = $('#quiz');
 let qi = 0, score = 0, answered = false;
 function renderQuiz(){
   const Q = CONTENT.quiz;
   if(qi >= Q.length){
     quizBox.innerHTML =
-      '<span class="eyebrow">Hasil kuis</span><div class="q-score">'+score+' / '+Q.length+'</div>'+
-      '<p class="q-text">'+(score===Q.length?'Sempurna. Kamu sudah paham dasar-dasarnya.':score>=Math.ceil(Q.length/2)?'Bagus. Beberapa hal masih bisa kamu pelajari lagi di halaman ini.':'Jelajahi lagi bagian manfaat dan cara kerja, lalu coba kuis ini sekali lagi.')+'</p>'+
-      '<button class="btn btn-primary" type="button" data-act="restart" style="justify-self:start">Ulangi kuis</button>';
+      '<span class="eyebrow">Quiz results</span><div class="q-score">'+score+' / '+Q.length+'</div>'+
+      '<p class="q-text">'+(score===Q.length?'Perfect. You have mastered the fundamentals.':score>=Math.ceil(Q.length/2)?'Well done. There are still a few more details you can explore on this page.':'Revisit the benefits and mechanism sections, then give this quiz another try.')+'</p>'+
+      '<button class="btn btn-primary" type="button" data-act="restart" style="justify-self:start">Retake quiz</button>';
     return;
   }
   const q = Q[qi];
@@ -1275,8 +1275,8 @@ function renderQuiz(){
   quizBox.innerHTML =
     '<div class="q-dots" aria-hidden="true">'+Q.map((_,k)=>'<i class="'+(k<qi?'done':k===qi?'now':'')+'"></i>').join('')+'</div>'+
     '<p class="q-text">'+q.q+'</p>'+
-    '<div class="q-actions"><button class="q-btn" type="button" data-ans="false">Mitos</button><button class="q-btn" type="button" data-ans="true">Fakta</button></div>'+
-    '<div class="q-feedback" id="qFeedback" aria-live="polite">Pilih Mitos atau Fakta.</div>';
+    '<div class="q-actions"><button class="q-btn" type="button" data-ans="false">Myth</button><button class="q-btn" type="button" data-ans="true">Fact</button></div>'+
+    '<div class="q-feedback" id="qFeedback" aria-live="polite">Select Myth or Fact.</div>';
 }
 quizBox.addEventListener('click',e=>{
   const act = e.target.closest('[data-act]');
@@ -1294,11 +1294,11 @@ quizBox.addEventListener('click',e=>{
     b.disabled = true;
     if((b.dataset.ans==='true')===q.a) b.classList.add('right'); else b.classList.add('wrong');
   });
-  $('#qFeedback').innerHTML = '<strong>'+(ok?'Tepat.':'Belum tepat.')+' Ini '+(q.a?'fakta':'mitos')+'.</strong>'+q.why+
-    '<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-act="next" style="min-height:44px">'+(qi===CONTENT.quiz.length-1?'Lihat hasil':'Pertanyaan berikutnya')+'</button></div>';
+  $('#qFeedback').innerHTML = '<strong>'+(ok?'Correct.':'Not quite.')+' This is a '+(q.a?'fact':'myth')+'.</strong>'+q.why+
+    '<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-act="next" style="min-height:44px">'+(qi===CONTENT.quiz.length-1?'View results':'Next question')+'</button></div>';
 });
 
-/* linimasa */
+/* timeline */
 const tlTrack = $('#tlTrack'), tlCard = $('#tlCard');
 tlTrack.insertAdjacentHTML('beforeend', CONTENT.timeline.map((s,i)=>
   '<button class="tl-step" type="button" role="tab" data-i="'+i+'" aria-selected="false"><span class="tl-dot">'+(i+1)+'</span><span class="t">'+s.title+'</span></button>').join(''));
@@ -1319,7 +1319,7 @@ tlTrack.addEventListener('keydown',e=>{
   $$('.tl-step',tlTrack)[ti].focus();
 });
 
-/* tim, FAQ, footer */
+/* team, FAQ, footer */
 $('#team').innerHTML = CONTENT.team.map((p,i)=>{
   const ini = (p.name.replace(/[\[\]]/g,'').trim().charAt(0)||'?').toUpperCase();
   return '<div class="person" data-f="'+(i*2%5)+'"><div class="avatar">'+ini+'</div><div><h3>'+p.name+'</h3><p>'+p.role+'</p><p>'+p.org+'</p></div></div>';
@@ -1339,13 +1339,13 @@ function showToast(msg){
 }
 $('#copyEmail').addEventListener('click',()=>{
   const txt = CONTENT.email;
-  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#emailText')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); showToast('Teks dipilih, tekan salin'); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#emailText')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); showToast('Text selected, press copy'); };
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(()=>showToast('Email disalin'),fallback);
+    navigator.clipboard.writeText(txt).then(()=>showToast('Copied to clipboard'),fallback);
   } else fallback();
 });
 
-/* banner draf, menu, progres, scroll-spy */
+/* draft banner, menu, progress, scroll-spy */
 $('#draftClose').addEventListener('click',()=>{ $('#draft').hidden = true; });
 const menuBtn = $('#menuBtn'), menu = $('#menu');
 menuBtn.addEventListener('click',()=>{
@@ -1373,7 +1373,7 @@ if('IntersectionObserver' in window){
 }
 
 /* =====================================================================
-   MULAI
+   INIT
    ===================================================================== */
 heroBear = createBear($('#heroStage'),{color:CONTENT.flavors[flavor].hex,autoRotate:true,startYaw:-0.4});
 if(!heroBear) $('#heroFallback').hidden = false;
