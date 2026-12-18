@@ -642,7 +642,7 @@ details[open] .plus::before,details[open] .plus::after{background:var(--f-on)}
 const DRAFT = false;
 
 const PH=[3.67,4.17,4.63,5.01,4.73,4.17,4.89,5.24,5.04,5.31,5.53,6.50];
-const OR=[['Aroma',4.05,3.45,4.35],['Taste',3.15,3.15,3.80],['Mouthfeel',3.85,3.10,3.90]];
+const OR=[['Aroma',4.05,3.45,4.35],['Taste',3.15,3.15,3.80],['Comfort',3.85,3.10,3.90]];
 const CONTENT = {
   brand:'Nginang 2.0',
   flavors:[
@@ -699,7 +699,7 @@ const CONTENT = {
     {tab:'De Garmo Score',title:'De Garmo effectiveness index',unit:'',f:2,
      note:'Weights: antibacterial 0.3 · pH 0.3 · organoleptic 0.3 · phytochemical 0.1. F5 led in inhibition zone, but scored lower in pH and mouthfeel.',
      rows:[{label:'F1',value:0.261,d:3},{label:'F5',value:0.579,d:3},{label:'F12',value:0.589,d:3,hl:true}]},
-    {tab:'Organoleptik Test',title:'Panelist scores (1–5 scale)',unit:'',f:4,
+    {tab:'Organoleptic Test',title:'Panelist scores (1–5 scale)',unit:'',f:4,
      note:'30 panelists evaluated the top three formulations selected via SAW screening: F1, F5, and F12.',
      rows:[].concat.apply([],OR.map(o=>[{label:o[0]+' · F1',value:o[1],d:2},{label:o[0]+' · F5',value:o[2],d:2},{label:o[0]+' · F12',value:o[3],d:2,hl:true}]))}
   ],
